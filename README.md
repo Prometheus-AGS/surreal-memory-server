@@ -4,7 +4,7 @@ Durable agent memory over SurrealDB, served through MCP and REST. It stores memo
 
 **📖 [Documentation](https://prometheus-ags.github.io/surreal-memory-server/)** — quickstart, guides, REST and MCP reference, configuration, operations, and the reasoning behind the design.
 
-Built and tested against **SurrealDB 4.0.0**. The workspace ships two artifacts: the `surreal-memory-server` binary (MCP over stdio/HTTP, REST, A2A) and the `crates/surreal-memory` library, which is a direct dependency of the Universal Agent Runtime.
+Targets **SurrealDB 4.1.5**. The workspace ships two artifacts: the `surreal-memory-server` binary (MCP over stdio/HTTP, REST, A2A) and the `crates/surreal-memory` library, which is a direct dependency of the Universal Agent Runtime.
 
 ## Features
 

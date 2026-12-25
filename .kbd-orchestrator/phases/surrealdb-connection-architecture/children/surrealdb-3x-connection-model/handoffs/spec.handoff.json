@@ -1,0 +1,14 @@
+{
+  "stage": "spec",
+  "completedAt": "2026-12-23T22:44:59Z",
+  "outputs": [
+    "calibration.json",
+    "openspec/changes/c4-palace-session/specs/connection-compatibility/spec.md",
+    "openspec/changes/c5-session-pool-decision/specs/connection-isolation/spec.md",
+    "openspec/changes/c7-closing-evidence/specs/connection-load-evidence/spec.md"
+  ],
+  "nextStage": "plan",
+  "summaryForNext": "Adopt 4.1.5 compatibility, current-session Palace reads and writes, ledger isolation and two matched load rounds. Reject public API breaks and shared data.",
+  "skipped": false,
+  "skipReason": null
+}

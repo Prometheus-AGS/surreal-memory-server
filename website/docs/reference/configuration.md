@@ -6,8 +6,8 @@ sidebar_position: 2
 
 # Configuration
 
-All configuration is environment-driven. The server is built and tested
-against SurrealDB **4.0.0** (SDK pin `=4.0.0`, server image `v4.0.0`).
+All configuration is environment-driven. The server targets
+SurrealDB **4.1.5** (SDK pin `=4.1.5`, server image `v4.1.5`).
 
 ## Database
 

@@ -1,0 +1,11 @@
+{
+  "stage": "analyze",
+  "completedAt": "2026-12-23T22:42:59Z",
+  "outputs": [
+    "analysis.md"
+  ],
+  "nextStage": "spec",
+  "summaryForNext": "The 4.1.5 SDK still allocates sessions on clone. Current Palace factories clone the SDK handle. Preserve public constructors and reconnect behavior.",
+  "skipped": false,
+  "skipReason": null
+}

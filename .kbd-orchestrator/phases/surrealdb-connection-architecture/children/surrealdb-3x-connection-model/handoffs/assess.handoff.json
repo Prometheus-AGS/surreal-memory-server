@@ -1,0 +1,11 @@
+{
+  "stage": "assess",
+  "completedAt": "2026-12-23T22:42:59Z",
+  "outputs": [
+    "assessment.md"
+  ],
+  "nextStage": "analyze",
+  "summaryForNext": "4.1.5 replaces the version target. Keep the two production modes and separate historical measurements.",
+  "skipped": false,
+  "skipReason": null
+}

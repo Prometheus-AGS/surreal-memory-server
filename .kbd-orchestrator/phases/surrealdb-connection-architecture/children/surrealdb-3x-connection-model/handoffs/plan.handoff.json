@@ -1,0 +1,19 @@
+{
+  "stage": "plan",
+  "completedAt": "2026-12-23T22:48:42Z",
+  "outputs": [
+    "plan.md",
+    "adopted-contract.json"
+  ],
+  "nextStage": "execute",
+  "summaryForNext": "Four tasks across three open changes. DB-1 through DB-4 cover SurrealDB 4.1.5. Adoption confirmed, B4 pending.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+    "runId": "project-20260826T061706Z",
+    "phaseId": "surrealdb-3x-connection-model",
+    "planRevision": 3,
+    "contractDigest": "3a7811bfeba99fcc5f32cd73112850ad723b527fec336306211a42ea09926a4b"
+  }
+}

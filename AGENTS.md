@@ -17,8 +17,8 @@ Two layered disciplines apply to every change. They are not advisory.
 3. **Surgical Changes** — Touch only what the task requires. Match existing
    style. If you notice unrelated dead code, mention it; do not delete it.
    Every changed line must trace directly to the request.
-4. **Goal-Driven Execution** — Convert to verifiable goals: "Fix the bug" →
-   "write a test that reproduces it, then make it pass."
+4. **Goal-Driven Execution** — Describe the failing user journey and expected
+   outcome before implementation. Verify that outcome at the VLBV boundary.
 
 ### Boris Cherny's 3 Core Principles + self-improvement loop
 
@@ -182,6 +182,9 @@ When changing the `MemoryStorage` trait or `SurrealStorage` implementation, be a
 
 ## Development Commands
 
+Use these commands under the [VLBV verification policy](#3-phase-gated-integration-verification).
+Listing a command grants no execution authority.
+
 ### Building
 ```bash
 cargo build --release                                    # Standard
@@ -191,7 +194,7 @@ cargo build --release --features server-only             # No embedded DB
 ./build.sh                                               # Recommended for Apple Silicon
 ```
 
-### Quality Gate (required before commits)
+### Quality checks for the authorized phase boundary
 ```bash
 ./scripts/quality-check.sh
 cargo fmt --all --check
@@ -318,8 +321,8 @@ The `palace` feature flag opts into a separate vector store (`drawers` table,
 3. **HNSW index dimensions must match embeddings** — The v5 migration hardcodes `DIMENSION 1536` (memory/entity). The v16 palace migration uses `DIMENSION 384` (drawers). These are independent vector spaces — do not mix them.
 4. **`IF NOT EXISTS` is idempotent** — All DDL uses this, so migrations are safe to re-run.
 5. **Embedded mode creates SurrealKV files** — SurrealDB 4.0 removed RocksDB; embedded mode connects with `surrealkv://`. Multiple processes CANNOT share the same embedded DB path simultaneously. For multi-process access, use server mode (`SURREAL_MODE=server`).
-6. **A `Surreal<Any>` clone is a new server-side session (SDK 3.x)** — `impl Clone for Surreal<C>` calls `clone_session` (attach + replayed signin + `use`) and `Drop` detaches it. Share one connected handle instead: `SurrealStorage` holds `Arc<Surreal<Any>>` in an `ArcSwap` cell and `live_db()` hands out that `Arc` (one atomic load, no session). Do NOT wrap the handle in `std::sync::RwLock`, `tokio::sync::RwLock` or `Mutex`, and do NOT call `db.clone()` / `SurrealStorage::db()` per operation. Measured on 3.3.0: per-call clones cost ~2,700 signins per load run and 2–3 s search latency (see `.kbd-orchestrator/phases/surrealdb-3x-connection-model/`). Consult the `surrealdb-expert` skill before touching this code path.
-7. **Embedded mode is a first-class production target** — but RocksDB's stripe-locking (default 16 stripes/CF) means concurrent transactions on overlapping keys serialize at the storage engine. Any application-layer lock layered on top compounds this. The fix is (a) no application lock around `Surreal<Any>` (see Gotcha #6) and (b) bound in-flight ops with a semaphore sized to the stripe count (`SURREAL_EMBEDDED_MAX_INFLIGHT`, default 16). SurrealDB 4.0 replaced RocksDB with SurrealKV, which syncs every commit by default; the in-flight cap's sizing was measured on RocksDB and has not been re-measured on SurrealKV. Do NOT frame embedded mode as "dev-only."
+6. **A `Surreal<Any>` clone is a new server-side session (SDK 3.x and 4.1.5)** — `impl Clone for Surreal<C>` calls `clone_session` (attach + replayed signin + `use`) and `Drop` detaches it. Share one connected handle instead: `SurrealStorage` holds `Arc<Surreal<Any>>` in an `ArcSwap` cell and `live_db()` hands out that `Arc` (one atomic load, no session). Do NOT wrap the handle in `std::sync::RwLock`, `tokio::sync::RwLock` or `Mutex`, and do NOT call `db.clone()` / `SurrealStorage::db()` per operation. Measured on 3.3.0: per-call clones cost ~2,700 signins per load run and 2–3 s search latency (see `.kbd-orchestrator/phases/surrealdb-3x-connection-model/`). Consult the `surrealdb-expert` skill before touching this code path.
+7. **Embedded mode is a first-class production target** — SurrealDB 4.1.5 uses SurrealKV, which syncs each commit by default. Keep application locks off the shared handle. The in-flight semaphore (`SURREAL_EMBEDDED_MAX_INFLIGHT`, default 16) was sized on RocksDB. Measure SurrealKV under the target workload before tuning it.
 
 ## Performance Considerations
 
@@ -355,22 +358,32 @@ When told to "commit and push", do `git add -A && git commit -m "..." && git pus
 **Failure mode this prevents:** Spinning in verification loops instead of executing a simple command. This wasted 4+ turns.
 
 ### 3. Phase-Gated Integration Verification
-After a meaningful set of production functionality is complete at a change or phase
-boundary, run one consolidated integration batch at the smallest scope that exercises
-the real production path. A package-scoped compiler check before that boundary is
-allowed only when it is required to unblock implementation. Unit, module-local,
-mock-only, and filtered function tests do not count as completion evidence. If
-validation succeeds, proceed. Do not:
 
-- rerun it "to be sure";
-- wait again for output that already showed success;
-- kill and restart a build because its completed output was missed;
-- run broader checks until the applicable major or final boundary.
+<!-- kbd-policy:begin -->
+- verification: VLBV
+- compiler-exception: retired
+- cadence-exception: none
+- execution-boundary: B4 once, B5 after an authorized repair
+<!-- kbd-policy:end -->
 
-After a failure, read all diagnostics, batch the fixes, and rerun only the smallest
-command that confirms them.
+Define acceptance scenarios before implementation. Complete the agreed production
+work for the whole value phase before writing or changing executable tests.
+During implementation, use source inspection, static reasoning and existing editor
+diagnostics. Do not run compiler checks, builds, tests, lint, imports or probes
+against generated code. Finishing a task, change or commit, reaching a checkpoint
+or encountering an implementation blocker does not authorize execution.
 
-**Failure mode this prevents:** Timeout/retry spirals with Desktop Commander process tools.
+- **B4** — Once the adopted contract records `implementationComplete` and the
+  owner separately authorizes verification, run the agreed commands locally,
+  serially and once in order. Use the smallest integration scope that exercises
+  the real production path and collaborators. Unit, module-local, mock-only and
+  filtered function tests do not establish completion. Preserve all results.
+- **B5** — After a failure, inspect the diagnostics and retain the failed evidence.
+  Only after the owner authorizes a repair within the agreed budget, complete the
+  repair and rerun the affected scenarios and their negative controls.
+
+Follow the KBD orchestrator's `references/boundaries.md`. A different cadence
+requires a signed `KBD-METHOD` decision for the phase and its bound contract.
 
 ### 4. Migrations Are Non-Negotiable
 When adding ANY field to `Memory`, `Entity`, `TaskStream`, `MindMap`, or any other persisted struct:
@@ -415,13 +428,10 @@ Always use `rust-best-practices` for general implementation and review. Add
 `rust-mcp-server-generator` for Rust MCP server or transport work. Repository
 dependency pins and protocol contracts override generator examples.
 
-Skill activation does not authorize immediate Cargo execution. Finish a meaningful
-set of production functionality, then run one serialized validation batch at the
-completed change or phase boundary. Start with the smallest integration target that
-exercises the real production path and collaborators. Unit, module-local, mock-only,
-and filtered function tests do not count as completion evidence. Defer broader,
-specialized, release, and feature-matrix checks until the applicable final boundary.
 Read the skill's phase-gated verification reference before the first Cargo command.
+The [VLBV verification policy](#3-phase-gated-integration-verification) governs
+Cargo execution even when a skill recommends an earlier check. Include broader
+or feature-matrix checks only when the authorized scope requires them.
 
 <!-- memory-core project team -->
 ## Project development team and code graph
@@ -438,3 +448,11 @@ Current-source clarification: storage uses ArcSwap and UAR consumes a vendored l
 
 Read [review-protocol.md](.agent-team/memory-core/review-protocol.md) for independent adversarial review and sycophancy screening. Restore existing KBD/OpenSpec state; this team setup does not finish any existing application phase. Preserve user work and apply completed-boundary, serialized integration verification to future code changes. Configuration-only changes use graph/MCP/native checks.
 <!-- /memory-core project team -->
+
+## Goals-first development
+
+Always think in terms of user goals and value—not in tests or assumptions.
+
+- Use KBD Assess → Analyze → Plan → Execute → Reflect. Identify the real user or operator, their goal and value, real inputs and conditions, and the observable outcome. Inspect the workflow and its source of truth before proposing a fix. In the existing accepted specification or behavior contract, record business-rule conditions, expected outcomes, evidence, exceptions, and unresolved assumptions before design or testing.
+- Trace VLBV/Gherkin acceptance to reachable user journeys, material failures, or required safeguards. At phase end, use the established process and the smallest relevant proof of the actual surfaced workflow, including the UI/browser when applicable. Do not invent gates or wait for a full suite unless required or justified by material risk.
+- Done means the user can obtain the agreed value. Verify the observable outcome, explain access and use, state limits, and record reflection. Finish the authorized handoff or PR with basic compile and targeted changed-behavior evidence only at the permitted existing boundary. Make genuinely reviewable PRs ready for review without blocking on minor polish. Review-ready is not done, merged, or deployed. Preserve signed scope and existing release, verification, approval and access boundaries.

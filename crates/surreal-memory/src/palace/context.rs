@@ -34,26 +34,23 @@ pub struct PalaceContext {
 }
 
 impl PalaceContext {
+    fn shared_adapter(storage: &SurrealStorage) -> Arc<PalaceAdapter> {
+        // Load the current generation for each operation. Only the session Arc
+        // survives the lookup, so a reconnect is visible on the next call.
+        let conn = storage.connection_arc();
+        Arc::new(PalaceAdapter::from_shared(move || match &**conn.load() {
+            ConnectionCell::Connected(db) => Ok(Arc::clone(db)),
+            ConnectionCell::Reconnecting => anyhow::bail!("Connection is reconnecting"),
+            ConnectionCell::Failed(msg) => anyhow::bail!("Connection failed: {}", msg),
+        }))
+    }
+
     /// Build a `PalaceContext` from an existing `SurrealStorage`.
     ///
     /// This reuses the same `Surreal<Any>` connection as the rest of
     /// surreal-memory, so there is no extra connection cost.
     pub async fn from_storage(storage: &SurrealStorage) -> Result<Self> {
-        // Capture connection cell for the adapter closure — atomic load,
-        // no lock, no contention with the rest of surreal-memory.
-        let conn = storage.connection_arc();
-        let adapter = Arc::new(PalaceAdapter::new(move || {
-            let cell = conn.load();
-            match &**cell {
-                ConnectionCell::Connected(db) => Ok((**db).clone()),
-                ConnectionCell::Reconnecting => {
-                    anyhow::bail!("Connection is reconnecting")
-                }
-                ConnectionCell::Failed(msg) => {
-                    anyhow::bail!("Connection failed: {}", msg)
-                }
-            }
-        }));
+        let adapter = Self::shared_adapter(storage);
 
         // Create embedder
         let embed_service = FastEmbedService::new()
@@ -80,19 +77,7 @@ impl PalaceContext {
 
     /// Build a `PalaceContext` with a no-op embedder (for tests).
     pub fn from_storage_noop(storage: &SurrealStorage) -> Self {
-        let conn = storage.connection_arc();
-        let adapter = Arc::new(PalaceAdapter::new(move || {
-            let cell = conn.load();
-            match &**cell {
-                ConnectionCell::Connected(db) => Ok((**db).clone()),
-                ConnectionCell::Reconnecting => {
-                    anyhow::bail!("Connection is reconnecting")
-                }
-                ConnectionCell::Failed(msg) => {
-                    anyhow::bail!("Connection failed: {}", msg)
-                }
-            }
-        }));
+        let adapter = Self::shared_adapter(storage);
 
         let embed_service = FastEmbedService::noop();
         let embedder = embed_service.as_embedder();

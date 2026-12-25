@@ -1,44 +1,28 @@
-# Current Waypoint
+# Current waypoint
 
-- **Phase**: surrealdb-connection-architecture
-- **Status**: planned (assessment + plan complete; not yet executing)
-- **Change backend**: OpenSpec
-- **Active change**: [`fix-surrealdb-connection-architecture`](../openspec/changes/fix-surrealdb-connection-architecture/proposal.md)
+<!-- prometheus-position -->
+Position: surrealdb-connection-architecture › surrealdb-3x-connection-model › execute | status: ready
+Progress: changes 8/8
+<!-- /prometheus-position -->
 
-## Paused phase
+## SurrealDB 4.1.5
 
-- `uar-consumer-resync` — was `executing`; paused to address this
-  higher-priority architectural defect first. Resume after the connection
-  refactor lands, since UAR is the primary consumer of `SurrealStorage`.
+The operator confirmed the [upgrade and both Palace fixes](../openspec/changes/c4-palace-session/proposal.md#user-stories).
+The [current plan](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/plan.md) keeps the original integration tests.
+The SDK, schema types and all three deployment examples target 4.1.5.
+The locked workspace build and all 37 original library integration tests passed.
 
-## Phase artifacts
+The [revision 111 projection](current-waypoint.json), [signed contract](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/adopted-contract.json)
+and [earlier results](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b5/boundary-results.json) record the
+previous broader phase. The operator withdrew the extra verification work
+from this upgrade. Do not dispatch the former checker or load runs.
+See the [execution record](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/execution.md) for the scoped verification.
 
-- [Assessment](phases/surrealdb-connection-architecture/assessment.md)
-- [Plan](phases/surrealdb-connection-architecture/plan.md)
-- [Progress](phases/surrealdb-connection-architecture/progress.json)
+## Related records
+
+- [Child assessment](phases/surrealdb-3x-connection-model/assessment.md)
+- [Parent assessment](phases/surrealdb-connection-architecture/assessment.md)
+- [Parent plan](phases/surrealdb-connection-architecture/plan.md)
 - [OpenSpec proposal](../openspec/changes/fix-surrealdb-connection-architecture/proposal.md)
 - [OpenSpec tasks](../openspec/changes/fix-surrealdb-connection-architecture/tasks.md)
-
-## Ordered changes (execute strictly in order)
-
-1. **load-repro-harness** — baseline measurement (gates everything below)
-2. **arcswap-connection-cell** — CRITICAL: removes blocking lock from async hot path
-3. **config-query-timeout** — push deadline into SDK layer
-4. **typed-error-retry-classification** — surrealdb::Error variants, not string substrings
-5. **workload-isolated-sessions** — CONDITIONAL on user §6 answers
-6. **embedded-mode-semaphore + framing** — bound concurrency, honest docs
-7. **docs: skill references** — partially done in plan turn (CLAUDE.md, AGENTS.md updated)
-
-## Next step
-
-```
-/kbd-execute fix-surrealdb-connection-architecture
-```
-
-This dispatches **Change 1 (load-repro harness)** first. Do not skip it —
-without a baseline the later correctness claims are unfalsifiable.
-
-## Open questions still in flight
-
-See [assessment §6](phases/surrealdb-connection-architecture/assessment.md).
-Do not block Changes 1–4 and 7. Required before Changes 5–6 ship.
+- [Paused UAR consumer resync](phases/uar-consumer-resync/plan.md)

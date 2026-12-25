@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
@@ -22,10 +24,8 @@ the connection-architecture issue tracked in
    adjacent code, comments, or formatting. Match existing style even if you
    disagree with it. If you notice unrelated dead code, **mention it; do
    not delete it.** Every changed line must trace directly to the request.
-4. **Goal-Driven Execution** — Convert tasks to verifiable goals before
-   coding. "Add validation" → "write tests for invalid input, then make
-   them pass." For multi-step work, state the plan with explicit verify
-   steps before touching code.
+4. **Goal-Driven Execution** — Describe the failing user journey and expected
+   outcome before implementation. Verify that outcome at the VLBV boundary.
 
 ### Boris Cherny's 3 Core Principles + self-improvement loop
 
@@ -213,6 +213,8 @@ When changing the `MemoryStorage` trait or `SurrealStorage` implementation, be a
 
 ## Development Commands
 
+The [VLBV policy](AGENTS.md#3-phase-gated-integration-verification) governs these commands.
+
 ### Building
 ```bash
 cargo build --release                                    # Standard
@@ -224,7 +226,7 @@ cargo build --release --features server-only,palace      # Server + Palace (Dock
 ./build.sh                                               # Recommended for Apple Silicon
 ```
 
-### Quality Gate (required before commits)
+### Quality checks for the authorized phase boundary
 ```bash
 ./scripts/quality-check.sh
 cargo fmt --all --check
@@ -360,7 +362,7 @@ a skill.
 3. **HNSW index dimensions must match embeddings** — The v5 migration hardcodes `DIMENSION 1536` for memory/entity tables. The v16 palace migration uses `DIMENSION 384` for drawers. These are independent vector spaces — do not mix them.
 4. **`IF NOT EXISTS` is idempotent** — All DDL uses this, so migrations are safe to re-run.
 5. **Embedded mode creates SurrealKV files** — SurrealDB 4.0 removed RocksDB; embedded mode connects with `surrealkv://`. Multiple processes CANNOT share the same embedded DB path simultaneously. For multi-process access, use server mode (`SURREAL_MODE=server`).
-6. **A `Surreal<Any>` clone is a new server-side session (SDK 3.x)** — `impl Clone for Surreal<C>` calls `clone_session` (attach + replayed signin + `use`) and `Drop` detaches it. Share one connected handle instead: `SurrealStorage` holds `Arc<Surreal<Any>>` in an `ArcSwap` cell and `live_db()` hands out that `Arc` (one atomic load, no session). Do NOT wrap the handle in `std::sync::RwLock`, `tokio::sync::RwLock` or `Mutex`, and do NOT call `db.clone()` / `SurrealStorage::db()` per operation. Measured on 3.3.0: per-call clones cost ~2,700 signins per load run and 2–3 s search latency (see `.kbd-orchestrator/phases/surrealdb-3x-connection-model/`). Consult the `surrealdb-expert` skill before touching this code path.
+6. **A `Surreal<Any>` clone is a new server-side session (SDK 3.x and 4.1.5)** — `impl Clone for Surreal<C>` calls `clone_session` (attach + replayed signin + `use`) and `Drop` detaches it. Share one connected handle instead: `SurrealStorage` holds `Arc<Surreal<Any>>` in an `ArcSwap` cell and `live_db()` hands out that `Arc` (one atomic load, no session). Do NOT wrap the handle in `std::sync::RwLock`, `tokio::sync::RwLock` or `Mutex`, and do NOT call `db.clone()` / `SurrealStorage::db()` per operation. Measured on 3.3.0: per-call clones cost ~2,700 signins per load run and 2–3 s search latency (see `.kbd-orchestrator/phases/surrealdb-3x-connection-model/`). Consult the `surrealdb-expert` skill before touching this code path.
 7. **Embedded mode is a first-class production target** — but its concurrency primitives are different from server mode. RocksDB's stripe-locking (default 16 stripes per column family) means concurrent transactions on overlapping keys serialize at the storage engine. Any application-layer lock layered on top compounds this into "lock timeout" / "serialization failure" errors. The fix is (a) remove application-layer locks (see Gotcha #6) and (b) bound in-flight ops with a semaphore sized to the stripe count (`SURREAL_EMBEDDED_MAX_INFLIGHT`, default 16). SurrealDB 4.0 replaced RocksDB with SurrealKV, which syncs every commit by default; the in-flight cap's sizing was measured on RocksDB and has not been re-measured on SurrealKV. The connection-architecture phase produces benchmarks proving the embedded path scales to production workloads under that discipline; do NOT regress to "embedded is dev-only" framing.
 
 ## Performance Considerations
@@ -418,22 +420,18 @@ When told to "commit and push", do `git add -A && git commit -m "..." && git pus
 **Failure mode this prevents:** Spinning in verification loops instead of executing a simple command. This wasted 4+ turns.
 
 ### 3. Phase-Gated Integration Verification
-After a meaningful set of production functionality is complete at a change or phase
-boundary, run one consolidated integration batch at the smallest scope that exercises
-the real production path. A package-scoped compiler check before that boundary is
-allowed only when it is required to unblock implementation. Unit, module-local,
-mock-only, and filtered function tests do not count as completion evidence. If
-validation succeeds, proceed. Do not:
 
-- rerun it "to be sure";
-- wait again for output that already showed success;
-- kill and restart a build because its completed output was missed;
-- run broader checks until the applicable major or final boundary.
+<!-- kbd-policy:begin -->
+- verification: VLBV
+- compiler-exception: retired
+- cadence-exception: none
+- execution-boundary: B4 once, B5 after an authorized repair
+<!-- kbd-policy:end -->
 
-After a failure, read all diagnostics, batch the fixes, and rerun only the smallest
-command that confirms them.
-
-**Failure mode this prevents:** Timeout/retry spirals with Desktop Commander process tools.
+Follow the [VLBV rules in AGENTS.md](AGENTS.md#3-phase-gated-integration-verification).
+Use static inspection during implementation. Run the approved packet once after the
+whole phase is implemented and separately authorized. Only an authorized B5 repair
+allows a rerun of affected scenarios and their negative controls.
 
 ### 4. Migrations Are Non-Negotiable
 When adding ANY field to `Memory`, `Entity`, `TaskStream`, `MindMap`, or any other persisted struct:
@@ -478,12 +476,7 @@ Always use `rust-best-practices` for general implementation and review. Add
 `rust-mcp-server-generator` for Rust MCP server or transport work. Repository
 dependency pins and protocol contracts override generator examples.
 
-Skill activation does not authorize immediate Cargo execution. Finish a meaningful
-set of production functionality, then run one serialized validation batch at the
-completed change or phase boundary. Start with the smallest integration target that
-exercises the real production path and collaborators. Unit, module-local, mock-only,
-and filtered function tests do not count as completion evidence. Defer broader,
-specialized, release, and feature-matrix checks until the applicable final boundary.
+The VLBV policy governs Cargo execution even when a skill suggests earlier checks.
 Read the skill's phase-gated verification reference before the first Cargo command.
 
 <!-- memory-core project team -->

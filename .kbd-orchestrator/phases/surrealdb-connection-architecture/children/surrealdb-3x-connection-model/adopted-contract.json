@@ -1,0 +1,454 @@
+{
+  "kind": "kbd.adopted-contract",
+  "contractVersion": "2",
+  "identity": {
+    "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+    "runId": "project-20260826T061706Z",
+    "phaseId": "surrealdb-3x-connection-model",
+    "planRevision": 3,
+    "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046"
+  },
+  "digestNormalization": {
+    "algorithm": "sha256",
+    "command": "jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)'",
+    "stalenessRule": "Reject any mismatch with the latest canonical binding or frozen specification digest."
+  },
+  "adoptionSource": "Operator request on 2026-12-23 to adopt the 4.1.5 target and follow the recommended examples and single-failure ceiling.",
+  "decisionOwner": "Repository operator",
+  "amendmentPolicy": "Require a signed superseding amendment. Preserve original outcomes, consumed budgets and unknown prior usage.",
+  "releaseClaim": {
+    "userOperation": "Store and recall scoped memory and Palace drawers on SurrealDB 4.1.5 under mixed traffic.",
+    "supportedEnvironments": [
+      "Local SurrealKV 4.1.5",
+      "Disposable SurrealDB 4.1.5 WebSocket server on loopback"
+    ],
+    "currentCapabilities": "The current storage cell holds a shared handle. The preceding Palace path clones it per call. Existing measurements cover 3.3.0.",
+    "explicitUnknowns": [
+      "4.1.5 latency, capacity and session counts until B4",
+      "Prior phase budget consumption is unknown."
+    ]
+  },
+  "statusVocabulary": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_EXERCISED"
+  ],
+  "scenarioMatrix": [
+    {
+      "id": "DB-1",
+      "name": "Matching releases and scoped storage",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Read back the saved memory with its original scope on both engines.",
+      "sourceRequirement": "openspec:connection-compatibility#Match the SDK and server on SurrealDB 4.1.5",
+      "reasonNow": "The SDK and Compose images previously selected different versions.",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "c4-palace-session/1.1",
+      "productionEntry": "SurrealStorage::new, MemoryStorage::add_memory, get_memory and hybrid_search_memories",
+      "scopeRefs": [
+        "Matching releases and scoped storage"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server",
+        "SurrealKV"
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "oracle": {
+        "observation": "Dependency resolution, image digests, server version, returned content and cross-agent results.",
+        "expectedTruthSource": "Operator target 4.1.5, OCI index sha256:e6be8b4861a993cf2a6214723540c090716efb95c205e8be10904d56327467dc and fixture content for agent A.",
+        "comparator": "Require exact 4.1.5 SDK and schema type pins, matching lock and image digests and server version. In each mode compare ID, content, scope, user, agent and session fields to the write fixture and require the marker in A’s hybrid results and absent from B’s otherwise identical search.",
+        "paths": [
+          "scripts/verify-surreal-415.py",
+          "crates/surreal-memory/tests/connection_415.rs"
+        ]
+      },
+      "negativeControl": {
+        "input": "Check independent alterations of the captured result with server 4.0.1, changed agent scope, empty A search and leaked B marker.",
+        "expectedRejection": "Reject all four mismatches independently. Fail the control if any altered observation passes.",
+        "expectedExit": 1,
+        "commandRef": "reject-1"
+      },
+      "fixtures": "Isolated loopback 4.1.5 process, random namespace, temporary store and synthetic markers. Freeze input hashes and reject shared port 28000.",
+      "evidence": "Record candidate and fixture hashes, actual versions, sanitized command output, measured values and control rejection in boundary receipts.",
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "invalidationKeys": [
+        "Cargo.lock",
+        "storage and Palace sources",
+        "server binary and settings",
+        "fixture and checker hashes"
+      ],
+      "restoration": "Stop only the spawned server and remove only its temporary data after capturing sanitized results."
+    },
+    {
+      "id": "DB-2",
+      "name": "Palace session reuse across reconnect",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Keep reads and writes on the current session even after connection replacement.",
+      "sourceRequirement": "openspec:connection-compatibility#Share the current Palace session",
+      "reasonNow": "Each existing factory clones the SDK on every call.",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "c4-palace-session/1.2",
+      "productionEntry": "PalaceContext::ingest and PalaceContext::status",
+      "scopeRefs": [
+        "Palace session reuse across reconnect"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server"
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "oracle": {
+        "observation": "Server session events after warmup, drawer counts, replacement marker and failed writes while unavailable.",
+        "expectedTruthSource": "Independent server logs and distinct drawer markers seeded on the original and replacement stores.",
+        "comparator": "One new drawer, no additional attaches or signins for 32 status reads, only the new marker after replacement and no writes to the retired store during disconnect.",
+        "paths": [
+          "scripts/verify-surreal-415.py",
+          "crates/surreal-memory/tests/connection_415.rs"
+        ]
+      },
+      "negativeControl": {
+        "input": "Replace the observed post-reconnect marker with the old marker.",
+        "expectedRejection": "Reject the stale session result.",
+        "expectedExit": 1,
+        "commandRef": "reject-2"
+      },
+      "fixtures": "Isolated loopback 4.1.5 process, random namespace, temporary store and synthetic markers. Freeze input hashes and reject shared port 28000.",
+      "evidence": "Record candidate and fixture hashes, actual versions, sanitized command output, measured values and control rejection in boundary receipts.",
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "invalidationKeys": [
+        "Cargo.lock",
+        "storage and Palace sources",
+        "server binary and settings",
+        "fixture and checker hashes"
+      ],
+      "restoration": "Stop only the spawned server and remove only its temporary data after capturing sanitized results."
+    },
+    {
+      "id": "DB-3",
+      "name": "Independent ledger transport",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Memory reads survive cancellation of a ledger request.",
+      "sourceRequirement": "openspec:connection-isolation#Distinguish transport isolation from session reuse",
+      "reasonNow": "D-002 requires independent transport for isolation on a vertically scaled server.",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "c5-session-pool-decision/2.1",
+      "productionEntry": "SurrealStorage::operation_ledger_connection and MemoryStorage::get_memory",
+      "scopeRefs": [
+        "Independent ledger transport"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server"
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "oracle": {
+        "observation": "WebSocket identities, cancellation and subsequent ordinary read.",
+        "expectedTruthSource": "Dedicated scratch server connection log and preloaded marker value.",
+        "comparator": "Require distinct connections, cancellation of the issued ledger request, and exact marker content from the ordinary connection.",
+        "paths": [
+          "scripts/verify-surreal-415.py",
+          "crates/surreal-memory/tests/connection_415.rs"
+        ]
+      },
+      "negativeControl": {
+        "input": "Set both connection identities equal in the recorded observation.",
+        "expectedRejection": "Reject a shared transport even when the marker is present.",
+        "expectedExit": 1,
+        "commandRef": "reject-3"
+      },
+      "fixtures": "Isolated loopback 4.1.5 process, random namespace, temporary store and synthetic markers. Freeze input hashes and reject shared port 28000.",
+      "evidence": "Record candidate and fixture hashes, actual versions, sanitized command output, measured values and control rejection in boundary receipts.",
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "invalidationKeys": [
+        "Cargo.lock",
+        "storage and Palace sources",
+        "server binary and settings",
+        "fixture and checker hashes"
+      ],
+      "restoration": "Stop only the spawned server and remove only its temporary data after capturing sanitized results."
+    },
+    {
+      "id": "DB-4",
+      "name": "Complete mixed traffic evidence",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Measure actual mixed-load reliability and read latency in server and embedded production modes.",
+      "sourceRequirement": "openspec:connection-load-evidence#Measure mixed traffic on matching isolated releases",
+      "reasonNow": "Historical release results and a successful test exit can mask request errors.",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "c7-closing-evidence/3.1",
+      "productionEntry": "MemoryStorage::add_memory and hybrid_search_memories via load_repro",
+      "scopeRefs": [
+        "Complete mixed traffic evidence"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server",
+        "SurrealKV"
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "oracle": {
+        "observation": "Counts, per-operation percentiles, host load, failure classes, engine and round.",
+        "expectedTruthSource": "Fixed schedule of 64, 64 and 128 concurrent callers each issuing 25 operations, twice on each engine.",
+        "comparator": "Require two rounds per engine, initial one-minute load below 10, exactly 1600 reads, 1600 writes and 3200 mixed calls per round, zero errors and ordered p50/p95/p99 including mixed reads.",
+        "paths": [
+          "scripts/verify-surreal-415.py",
+          "crates/surreal-memory/tests/load_repro.rs"
+        ]
+      },
+      "negativeControl": {
+        "input": "Insert one timeout into a successful round.",
+        "expectedRejection": "Reject the round despite a zero process exit.",
+        "expectedExit": 1,
+        "commandRef": "reject-4"
+      },
+      "fixtures": "Isolated loopback 4.1.5 process, random namespace, temporary store and synthetic markers. Freeze input hashes and reject shared port 28000.",
+      "evidence": "Record candidate and fixture hashes, actual versions, sanitized command output, measured values and control rejection in boundary receipts.",
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "invalidationKeys": [
+        "Cargo.lock",
+        "storage and Palace sources",
+        "server binary and settings",
+        "fixture and checker hashes"
+      ],
+      "restoration": "Stop only the spawned server and remove only its temporary data after capturing sanitized results.",
+      "nondeterministic": true,
+      "stochastic": {
+        "samples": 2,
+        "grader": "Require both rounds on each engine to meet all counts and zero errors. Report percentiles without an improvement claim.",
+        "stoppingRule": "Two fixed rounds per engine. Stop on unsafe setup, one failure or exhaustion. No replacement samples."
+      }
+    }
+  ],
+  "functionalScope": [
+    "Matching releases and scoped storage",
+    "Palace session reuse across reconnect",
+    "Independent ledger transport",
+    "Complete mixed traffic evidence"
+  ],
+  "resilienceScope": {
+    "policy": "Missing evidence blocks acceptance. Preserve failed attempts.",
+    "deferredOptional": [
+      "Additional general read/write pool without evidence of contention"
+    ]
+  },
+  "exclusions": [
+    "Breaking public constructors or storage traits",
+    "Live databases, deployments and peer changes",
+    "GPU model quality or capacity claims beyond the measured workload"
+  ],
+  "requiredSafetyChecks": [
+    {
+      "id": "isolation",
+      "description": "Use only owned disposable resources, refuse shared endpoints and retain sanitized receipts.",
+      "scenarioIds": [
+        "DB-1",
+        "DB-2",
+        "DB-3",
+        "DB-4"
+      ]
+    },
+    {
+      "id": "scope",
+      "description": "No cross-agent reads or stale writes.",
+      "scenarioIds": [
+        "DB-1",
+        "DB-2"
+      ]
+    }
+  ],
+  "budgets": {
+    "timeMinutes": 180,
+    "toolCalls": 150,
+    "firstRunFailures": 1,
+    "repairAttempts": 1,
+    "noProgressLimit": 3,
+    "tokenBudget": "UNKNOWN",
+    "tokenFallback": "Use the elapsed-time and tool ceilings, whichever arrives first.",
+    "exhaustion": "Checkpoint and mark BLOCKED. Stop after one distinct first-run failure. B5 needs separate approval."
+  },
+  "evidenceInvalidation": "Invalidate affected results on a change to the candidate, procedure, environment, fixtures, oracle or bound requirements.",
+  "workerRoutes": {
+    "agent": "Codex lead",
+    "model": "GPT-6",
+    "subagents": "Independent memory-verifier review",
+    "reviewRoundsMax": 2
+  },
+  "boundaryPacket": {
+    "postImplementationOnly": true,
+    "singleRun": true,
+    "commands": [
+      {
+        "id": "compile",
+        "kind": "build",
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--workspace",
+          "--features",
+          "embedded,palace"
+        ]
+      },
+      {
+        "kind": "scenario",
+        "id": "check-1",
+        "scenarioIds": [
+          "DB-1"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "check",
+          "DB-1"
+        ]
+      },
+      {
+        "kind": "negativeControl",
+        "id": "reject-1",
+        "scenarioIds": [
+          "DB-1"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "challenge",
+          "DB-1"
+        ]
+      },
+      {
+        "kind": "scenario",
+        "id": "check-2",
+        "scenarioIds": [
+          "DB-2"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "check",
+          "DB-2"
+        ]
+      },
+      {
+        "kind": "negativeControl",
+        "id": "reject-2",
+        "scenarioIds": [
+          "DB-2"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "challenge",
+          "DB-2"
+        ]
+      },
+      {
+        "kind": "scenario",
+        "id": "check-3",
+        "scenarioIds": [
+          "DB-3"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "check",
+          "DB-3"
+        ]
+      },
+      {
+        "kind": "negativeControl",
+        "id": "reject-3",
+        "scenarioIds": [
+          "DB-3"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "challenge",
+          "DB-3"
+        ]
+      },
+      {
+        "kind": "scenario",
+        "id": "check-4",
+        "scenarioIds": [
+          "DB-4"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "check",
+          "DB-4"
+        ]
+      },
+      {
+        "kind": "negativeControl",
+        "id": "reject-4",
+        "scenarioIds": [
+          "DB-4"
+        ],
+        "argv": [
+          "python3",
+          "scripts/verify-surreal-415.py",
+          "challenge",
+          "DB-4"
+        ]
+      }
+    ],
+    "expectedEffects": [
+      "Local build artifacts, ephemeral server and embedded writes, sanitized measurement receipts"
+    ],
+    "requiredApprovals": "Require implementationComplete amendment and separate B4 authorization. A bounded B5 repair requires its own authorization.",
+    "receipts": [
+      ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/boundary-results.json",
+      ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence"
+    ],
+    "cleanup": [
+      "Stop owned processes and remove temporary stores. Preserve receipts."
+    ],
+    "stopConditions": [
+      "Missing authority, version mismatch or unsafe endpoint",
+      "One failed first run, incomplete evidence or exhausted budget"
+    ]
+  },
+  "status": {
+    "implementationComplete": true
+  },
+  "calibration": {
+    "examplesPath": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/calibration.json",
+    "sha256": "478587a12b9dcb24f9f9ce06d00325ef7a62dd92d1a89eb31b2158df278199b5"
+  },
+  "method": {
+    "name": "VLBV",
+    "packVersion": "1.25.1",
+    "referenceSha256": "2377a56733c735e8bf92b3d6fe931da2c1c72ce930fdebd35a87b129065c3c67",
+    "openspecVersion": "2.4.2",
+    "specDeltaDigest": "908b9d46c57220cddd7ba9daecc16fdb0c1665753945f9b3b5e587f3c7373909"
+  },
+  "closure": {
+    "implementationComplete": true,
+    "behaviorAccepted": false,
+    "releaseEligible": false,
+    "releaseAuthorized": false
+  }
+}

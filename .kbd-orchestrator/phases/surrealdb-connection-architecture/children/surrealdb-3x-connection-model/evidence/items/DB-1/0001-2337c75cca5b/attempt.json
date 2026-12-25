@@ -1,0 +1,146 @@
+{
+  "attemptId": "2337c75cca5be6863ea253225df8dc8ec89523e5421fdd804b9412efc22ae7e5",
+  "authorization": {
+    "event": {
+      "authorizedAt": "2026-12-24T09:19:57.255Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "boundary": "B4",
+      "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+      "reason": "Operator explicitly approved the completion amendment and authorized B4 verification for SurrealDB 4.1.5."
+    },
+    "sha256": "0d14dfc6559f7cf04d109bd45ed669e7074bc6075cda2fee527ea25a2c4c56dd"
+  },
+  "boundary": "B4",
+  "candidate": {
+    "baseHead": "4e0f3f5a589321a5d1fc37045d33410c9a5a0e28",
+    "trackedClean": false,
+    "treeDigest": "664fda69dd733520b9c0341631aeb60342c69910"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--workspace",
+        "--features",
+        "embedded,palace"
+      ],
+      "commandId": "compile",
+      "cwd": ".",
+      "exitCode": 0,
+      "gateId": "1d73608886b4d1e7591a84413b121d4848854963af4b502019ea8c7a1b135c55",
+      "kind": "build",
+      "outcome": "passed",
+      "runnerExit": 0,
+      "scope": "scenario:DB-1:compile",
+      "stderr": {
+        "path": "stderr-compile.txt",
+        "sha256": "1337088aab08c696e6b592d87ce94be3f30fad55220d446c4d05606440a6ce68"
+      },
+      "stdout": {
+        "path": "stdout-compile.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": "integration gate passed"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "check",
+        "DB-1"
+      ],
+      "commandId": "check-1",
+      "cwd": ".",
+      "exitCode": 0,
+      "gateId": "eda6a5ace7962dd977963cb32ae3ffb3b571fe0d302779b4a8c7b0564d6ad823",
+      "kind": "scenario",
+      "outcome": "passed",
+      "runnerExit": 0,
+      "scope": "scenario:DB-1:check-1",
+      "stderr": {
+        "path": "stderr-check-1.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "stdout-check-1.txt",
+        "sha256": "d653dc885152f34ac0a59ec1933c7adc0f99bf709198d15c7b5c89a44ed266c9"
+      },
+      "summary": "integration gate passed"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "challenge",
+        "DB-1"
+      ],
+      "commandId": "reject-1",
+      "cwd": ".",
+      "exitCode": 1,
+      "gateId": "3a9bbdfc8194cfa1f6d5ce3475a107f36c39b5569c3abf154313cdb97f299abc",
+      "kind": "negativeControl",
+      "outcome": "failed",
+      "runnerExit": 1,
+      "scope": "scenario:DB-1:reject-1",
+      "stderr": {
+        "path": "stderr-reject-1.txt",
+        "sha256": "3dfc766c7315a5fc614bae431d75b5c5b3c6cb74fd4b05796178c8e9cbc7d341"
+      },
+      "stdout": {
+        "path": "stdout-reject-1.txt",
+        "sha256": "9ad3af264933c662b548967adab61df098a471cdb83d7640c202819326302aa2"
+      },
+      "summary": "command exited with 1"
+    }
+  ],
+  "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+  "createdAt": "2026-12-24T09:20:15.249Z",
+  "finishedAt": "2026-12-24T11:03:16.549Z",
+  "phase": "surrealdb-3x-connection-model",
+  "planned": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--workspace",
+        "--features",
+        "embedded,palace"
+      ],
+      "commandId": "compile",
+      "kind": "build",
+      "scope": "scenario:DB-1:compile"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "check",
+        "DB-1"
+      ],
+      "commandId": "check-1",
+      "kind": "scenario",
+      "scope": "scenario:DB-1:check-1"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "challenge",
+        "DB-1"
+      ],
+      "commandId": "reject-1",
+      "kind": "negativeControl",
+      "scope": "scenario:DB-1:reject-1"
+    }
+  ],
+  "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+  "runId": "project-20260826T061706Z",
+  "scenarioDigest": "b8b9074ef4a70972226c2ef6d3855a23e64a0a9439b77691aed348c5a055d70d",
+  "scenarioId": "DB-1",
+  "schema": "kbd.item-attempt/v1",
+  "sequence": 1,
+  "state": "dispatched"
+}

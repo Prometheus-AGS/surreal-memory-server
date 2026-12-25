@@ -1,0 +1,24 @@
+warning: unused workspace dependency `async-openai`
+  --> Cargo.toml:24:1
+   |
+24 | async-openai = "0.34.0"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `async-openai`
+warning: workspace (manifest) generated 1 warning
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `surreal-memory-server` (bin "surreal-memory-server") generated 1 warning
+warning: unused dependency `tiktoken-rs`
+  --> crates/surreal-memory/Cargo.toml:58:1
+   |
+58 | tiktoken-rs = { workspace = true }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `tiktoken-rs`
+warning: `surreal-memory` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.62s

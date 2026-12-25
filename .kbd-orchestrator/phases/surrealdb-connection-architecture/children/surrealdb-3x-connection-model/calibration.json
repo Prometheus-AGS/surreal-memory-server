@@ -1,0 +1,12 @@
+{
+  "target": "SurrealDB 4.1.5",
+  "source": "Operator delegated example selection to the recommended scope on 2026-12-23. Decisions D-001 and D-002 retain embedded production support and vertical server scaling.",
+  "examples": [
+    {"class": "positive", "verdict": "include", "example": "A scoped memory round-trips in both modes. A Palace caller stores a drawer and reads it repeatedly without new sessions."},
+    {"class": "positive", "verdict": "include", "example": "Both modes complete two isolated mixed-load rounds. Report the observed read latency under write pressure."},
+    {"class": "rare-critical", "verdict": "include", "example": "After reconnect, a long-lived context sees the replacement store. During unavailability it cannot write through the retired session."},
+    {"class": "rare-critical", "verdict": "include", "example": "Cancelling ledger work leaves the ordinary memory transport usable."},
+    {"class": "rejected", "verdict": "exclude", "example": "Using the shared database or changing a public constructor to simplify validation."},
+    {"class": "deferred", "verdict": "defer", "example": "Add an extra general read/write pool without measured 4.1.5 contention or claim an unmeasured latency improvement."}
+  ]
+}

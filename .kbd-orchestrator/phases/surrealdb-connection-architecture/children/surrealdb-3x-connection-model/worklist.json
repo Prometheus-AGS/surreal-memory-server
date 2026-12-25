@@ -1,0 +1,32 @@
+{
+  "cleared": [
+    {
+      "attemptId": "1e051dbf563366e35b4ea29cc2807c56b098f986e8ed1869c37b35db751456b9",
+      "id": "DB-2",
+      "source": "ledger"
+    },
+    {
+      "attemptId": "eaca39205e9d45efd6c825ded0c6df2869726740728508246c087db23fb25a3c",
+      "id": "DB-3",
+      "source": "ledger"
+    }
+  ],
+  "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+  "derived": true,
+  "open": [
+    {
+      "boundary": "B5",
+      "id": "DB-1",
+      "nextAction": "complete the agreed repair, record the owner's B5 authorization (kbd-boundary-authorize.mjs --boundary B5 --item DB-1), then: kbd-item-run.mjs run --phase surrealdb-3x-connection-model --item DB-1",
+      "reason": "stale-source(scripts/verify-surreal-415.py)"
+    },
+    {
+      "boundary": "B4",
+      "id": "DB-4",
+      "nextAction": "with the B4 authorization recorded: kbd-item-run.mjs run --phase surrealdb-3x-connection-model --item DB-4",
+      "reason": "never-run"
+    }
+  ],
+  "phase": "surrealdb-3x-connection-model",
+  "schema": "kbd.worklist-view/v1"
+}

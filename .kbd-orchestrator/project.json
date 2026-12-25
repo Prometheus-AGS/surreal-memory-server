@@ -2,9 +2,11 @@
   "name": "surreal-memory-server",
   "description": "High-performance MCP memory server in Rust with semantic search, knowledge graph, TaskStreams, mindmaps, and Memory Palace; ships a binary and an embeddable library crate.",
   "activePhase": "surrealdb-connection-architecture",
-  "focus_project_path": "/Users/gqadonis/Projects/prometheus/surreal-memory-server",
+  "focus_project_path": "/Volumes/T7/Projects/prometheus/surreal-memory-server",
   "spec_paths": ["openspec/specs"],
   "openspec_available": true,
+  "specBackend": "openspec",
+  "verificationMethod": "VLBV",
   "constraint_file": ".kbd-orchestrator/constraints.md",
   "build_health_command": "cargo check --workspace --features embedded,metal",
   "test_command": "cargo test --all-targets --features embedded,metal",
@@ -14,9 +16,9 @@
   "preferred_execution_agents": [],
   "agents_config": {},
   "workspace": {
-    "workspace_file": "/Users/gqadonis/Projects/prometheus/recursive-llm.code-workspace",
+    "workspace_file": null,
     "folders": [
-      { "path": "/Users/gqadonis/Projects/prometheus/surreal-memory-server", "role": "focus", "write_access": true }
+      { "path": "/Volumes/T7/Projects/prometheus/surreal-memory-server", "role": "focus", "write_access": true }
     ]
   }
 }

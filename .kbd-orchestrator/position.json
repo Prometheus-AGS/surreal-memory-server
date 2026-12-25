@@ -2,24 +2,25 @@
   "schemaVersion": "1",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 53,
-  "derivedRevision": 53,
+  "sourceRevision": 111,
+  "derivedRevision": 111,
   "frontier": {
+    "e1a2acfb-4538-4300-bd7c-4474637ef80e": 58,
     "fa91ef8b-263d-4bc4-8d16-13f71ac4a62b": 53
   },
   "conflictCount": 0,
-  "updatedAt": "2026-09-27T02:13:21.890888Z",
+  "updatedAt": "2026-12-25T13:38:27.982483Z",
   "cursor": [
     "surrealdb-connection-architecture",
     "surrealdb-3x-connection-model",
-    "c4-palace-session"
+    "execute"
   ],
   "root": {
     "type": "phase",
     "id": "7831e934-53c6-4541-828b-504a430f7d9f",
     "status": "ready",
     "progress": {
-      "done": 19,
+      "done": 22,
       "total": 26
     },
     "children": [
@@ -39,7 +40,7 @@
             "canonicalId": "surrealdb-3x-connection-model",
             "status": "PENDING",
             "progress": {
-              "done": 5,
+              "done": 8,
               "total": 8
             },
             "children": [
@@ -73,19 +74,19 @@
               {
                 "type": "change",
                 "id": "c4-palace-session",
-                "status": "PENDING",
+                "status": "COMPLETE",
                 "progress": {
-                  "done": 0,
-                  "total": 0
+                  "done": 2,
+                  "total": 2
                 }
               },
               {
                 "type": "change",
                 "id": "c5-session-pool-decision",
-                "status": "PENDING",
+                "status": "COMPLETE",
                 "progress": {
-                  "done": 0,
-                  "total": 0
+                  "done": 1,
+                  "total": 1
                 }
               },
               {
@@ -100,10 +101,10 @@
               {
                 "type": "change",
                 "id": "c7-closing-evidence",
-                "status": "PENDING",
+                "status": "COMPLETE",
                 "progress": {
-                  "done": 0,
-                  "total": 0
+                  "done": 1,
+                  "total": 1
                 }
               },
               {

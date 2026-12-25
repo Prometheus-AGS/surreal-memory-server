@@ -1,22 +1,8 @@
-# Plan — surrealdb-3x-connection-model
+# Connection model for SurrealDB 4.1.5
 
-Child of `surrealdb-connection-architecture`. Evidence in `assessment.md`.
+Plan revision 3 supersedes the original version and verification schedule. See the [active plan](../surrealdb-connection-architecture/children/surrealdb-3x-connection-model/plan.md) for remaining work and the [current assessment](../surrealdb-connection-architecture/children/surrealdb-3x-connection-model/assessment.md) for the upgrade evidence. The historical phase ID preserves journal continuity.
 
-## Rules for every change
-
-- 3.3.0 only: `surrealdb` client 3.3.0, SurrealDB server 3.3.0. No older
-  client or server is used for comparison.
-- Load-harness runs use a fresh scratch server from the launch agent's binary
-  (`~/.prometheus/bin/surreal-3.3.0`) on its own port and data dir. Never the
-  shared `:28000`.
-- A change is complete only when its gate below is met by a harness run on
-  the change's own commit. Compiling is not a gate.
-- Record every gate run in `crates/surreal-memory/tests/load_repro_baseline.md`
-  with the commit and host load.
-- `MemoryStorage` trait surface does not change. Any public signature change
-  needs explicit sign-off first.
-
-## Changes
+## Historical measurements on 3.3.0
 
 ### c1 — shared-session — COMPLETE (`de3582e`)
 `ConnectionCell::Connected` holds `Arc<Surreal<Any>>`; `live_db()` returns the
@@ -83,29 +69,7 @@ failure; re-check its value against the harness before starting.
 backpressure (bounded queueing) rather than SDK query timeouts; no regression
 in server mode.
 
-### c4 — palace-session (needs sign-off)
-Stop `palace/context.rs` from cloning a session per palace operation. Requires
-changing `PalaceAdapter::new` to accept a shared handle. Get sign-off before
-starting; coordinate with the UAR vendored copy.
-**Gate**: palace workload shows `signin` count independent of operation count.
-
-### c5 — session-pool-decision
-Carried from parent change-5. With c2 and c3 measured, and the deployment-shape
-answer (vertical vs horizontal), either build a read/write session pool or
-document the deployment shape in `docs/DEPLOYMENT.md`.
-**Gate**: if built, write-heavy load no longer raises read p99; if documented,
-the doc states the measured limits.
-
 ### c6 — docs-3x-model
 Correct `CLAUDE.md` Gotcha #6, `AGENTS.md` and `docs/lessons.md`: in SDK 3.x a
 `Surreal` clone is a new session; share the connected handle instead.
 **Gate**: no remaining "clone per task" guidance in the repo.
-
-### c7 — closing-evidence
-Full harness, both modes, two rounds, on a quiet host (1-min load < 10).
-**Gate**: results recorded; phase goals met or gaps listed.
-
-## Order
-
-c2 → c3 → (c4 if signed off) → c5 → c6 → c7. c6 may land any time; it has no
-code dependency.

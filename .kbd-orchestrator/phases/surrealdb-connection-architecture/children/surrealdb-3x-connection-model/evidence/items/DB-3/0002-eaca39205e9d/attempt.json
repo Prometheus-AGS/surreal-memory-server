@@ -1,0 +1,151 @@
+{
+  "attemptId": "eaca39205e9d45efd6c825ded0c6df2869726740728508246c087db23fb25a3c",
+  "authorization": {
+    "event": {
+      "authorizedAt": "2026-12-25T13:30:25.186Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "boundary": "B5",
+      "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+      "item": "DB-3",
+      "ownerApproval": {
+        "manifest": "{\"schemaVersion\":1,\"kind\":\"kbd.goal-owner-decision\",\"namespace\":\"prometheus-kbd-scope-amendment\",\"action\":\"authorize-b5\",\"approver\":\"travis@tribehealthsolutions.com\",\"projectId\":\"7831e934-53c6-4541-828b-504a430f7d9f\",\"runId\":\"project-20260826T061706Z\",\"phaseId\":\"surrealdb-3x-connection-model\",\"contractDigest\":\"f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046\",\"scenarioId\":\"DB-3\",\"scenarioDigest\":\"49d7143a3f9849b40814161472fb63f48443c9bd107c19513d7f212786f4e153\",\"evidence\":{\"attemptId\":\"8b5390330bed38500da498d30e0c017579f46749a9ce9050476777978f965364\",\"attemptSha256\":\"0ba7a1d17f4512af3dd47a151fa7b388d48476433a0dd1e62238cb993c41e4cc\",\"observationSha256\":\"71ba7057c6f75308eb68e2206772905dfccbb6a4068376d42dbc011667943cb3\"}}\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsgqOvzJMpDfEY0CKRyfxixLl97\nUxT+bg/r6Jl4BBHFcAAAAecHJvbWV0aGV1cy1rYmQtc2NvcGUtYW1lbmRtZW50AAAAAAAA\nAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQGWj7LLdHbExzlSkHwqijnrBwOaFDj\nwIiHdTLJ8Dc7191Y+gtqNSqrZXVEW1e/V5xez4jNXd1jxc+Bk4hnPoRw0=\n-----END SSH SIGNATURE-----\n"
+      },
+      "reason": "Operator authorized repair of DB-3 evidence capture and one DB-3 verification attempt with its negative control."
+    },
+    "sha256": "0833dcbc934b3fbde331a7122c45748db26db4ca0b4fe1ba7dbc712c96fdad4c"
+  },
+  "boundary": "B5",
+  "candidate": {
+    "baseHead": "4e0f3f5a589321a5d1fc37045d33410c9a5a0e28",
+    "trackedClean": false,
+    "treeDigest": "664fda69dd733520b9c0341631aeb60342c69910"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--workspace",
+        "--features",
+        "embedded,palace"
+      ],
+      "commandId": "compile",
+      "cwd": ".",
+      "exitCode": 0,
+      "gateId": "e77a0d36718d28b62295222dca364fc8e6610a279bb8368caeadcfd4f7fd82b1",
+      "kind": "build",
+      "outcome": "passed",
+      "runnerExit": 0,
+      "scope": "scenario:DB-3:compile",
+      "stderr": {
+        "path": "stderr-compile.txt",
+        "sha256": "4c7e98187f7b07155260d1d152f6a9cad952cbf414309226029c03279c38c167"
+      },
+      "stdout": {
+        "path": "stdout-compile.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": "integration gate passed"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "check",
+        "DB-3"
+      ],
+      "commandId": "check-3",
+      "cwd": ".",
+      "exitCode": 0,
+      "gateId": "734c0a5a2a21ff0e33ae73b2d4db4e07a67cb9b8d777c810737c44876d1aa517",
+      "kind": "scenario",
+      "outcome": "passed",
+      "runnerExit": 0,
+      "scope": "scenario:DB-3:check-3",
+      "stderr": {
+        "path": "stderr-check-3.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "stdout-check-3.txt",
+        "sha256": "1471b6d6c16568752fe409f48858227d487d50129a8abd6297c07fa7e8987979"
+      },
+      "summary": "integration gate passed"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "challenge",
+        "DB-3"
+      ],
+      "commandId": "reject-3",
+      "cwd": ".",
+      "exitCode": 1,
+      "gateId": "bed58df8ed21a583dd4b8a3ade33370d89f59fc606733cb5c9659ecbbe7b67df",
+      "kind": "negativeControl",
+      "outcome": "failed",
+      "runnerExit": 1,
+      "scope": "scenario:DB-3:reject-3",
+      "stderr": {
+        "path": "stderr-reject-3.txt",
+        "sha256": "3dfc766c7315a5fc614bae431d75b5c5b3c6cb74fd4b05796178c8e9cbc7d341"
+      },
+      "stdout": {
+        "path": "stdout-reject-3.txt",
+        "sha256": "f6866d1cc5251dadaba61d84335d62f0cfa53f60a46e0d53016abb603affd5f5"
+      },
+      "summary": "command exited with 1"
+    }
+  ],
+  "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+  "createdAt": "2026-12-25T13:36:57.453Z",
+  "finishedAt": "2026-12-25T13:37:14.859Z",
+  "phase": "surrealdb-3x-connection-model",
+  "planned": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--workspace",
+        "--features",
+        "embedded,palace"
+      ],
+      "commandId": "compile",
+      "kind": "build",
+      "scope": "scenario:DB-3:compile"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "check",
+        "DB-3"
+      ],
+      "commandId": "check-3",
+      "kind": "scenario",
+      "scope": "scenario:DB-3:check-3"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-surreal-415.py",
+        "challenge",
+        "DB-3"
+      ],
+      "commandId": "reject-3",
+      "kind": "negativeControl",
+      "scope": "scenario:DB-3:reject-3"
+    }
+  ],
+  "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+  "runId": "project-20260826T061706Z",
+  "scenarioDigest": "49d7143a3f9849b40814161472fb63f48443c9bd107c19513d7f212786f4e153",
+  "scenarioId": "DB-3",
+  "schema": "kbd.item-attempt/v1",
+  "sequence": 2,
+  "state": "dispatched"
+}

@@ -21,7 +21,7 @@ use surrealdb_types::SurrealValue;
 use uuid::Uuid;
 
 /// Closure type that yields a live DB handle (resilient to reconnection).
-type DbFn = Arc<dyn Fn() -> Result<Surreal<Any>> + Send + Sync>;
+type DbFn = Arc<dyn Fn() -> Result<Arc<Surreal<Any>>> + Send + Sync>;
 
 /// Implements `StorageBackend` by forwarding to SurrealDB via a shared `Surreal<Any>`.
 pub struct PalaceAdapter {
@@ -34,12 +34,18 @@ impl PalaceAdapter {
     /// `db_fn` is called on every operation so the adapter automatically uses
     /// a reconnected handle when the underlying connection recovers.
     pub fn new(db_fn: impl Fn() -> Result<Surreal<Any>> + Send + Sync + 'static) -> Self {
+        Self::from_shared(move || db_fn().map(Arc::new))
+    }
+
+    pub(super) fn from_shared(
+        db_fn: impl Fn() -> Result<Arc<Surreal<Any>>> + Send + Sync + 'static,
+    ) -> Self {
         Self {
             db_fn: Arc::new(db_fn),
         }
     }
 
-    fn db(&self) -> Result<Surreal<Any>> {
+    fn db(&self) -> Result<Arc<Surreal<Any>>> {
         (self.db_fn)()
     }
 }
@@ -133,7 +139,7 @@ impl StorageBackend for PalaceAdapter {
         let content_hash = sha256_hex(&drawer.content);
 
         db.query(
-            "CREATE type::thing('drawers', $id) CONTENT {
+            "CREATE type::record('drawers', $id) CONTENT {
                 content: $content,
                 wing: $wing,
                 room: $room,
@@ -156,7 +162,9 @@ impl StorageBackend for PalaceAdapter {
         .bind(("embedding", drawer.embedding))
         .bind(("content_hash", content_hash))
         .await
-        .context("PalaceAdapter::add_drawer CREATE failed")?;
+        .context("PalaceAdapter::add_drawer CREATE failed")?
+        .check()
+        .context("SurrealDB rejected the drawer write")?;
 
         Ok(id)
     }
@@ -164,10 +172,12 @@ impl StorageBackend for PalaceAdapter {
     async fn delete_drawer(&self, id: &str) -> Result<()> {
         let db = self.db()?;
         let id_owned = id.to_string();
-        db.query("DELETE type::thing('drawers', $id)")
+        db.query("DELETE type::record('drawers', $id)")
             .bind(("id", id_owned))
             .await
-            .context("PalaceAdapter::delete_drawer failed")?;
+            .context("PalaceAdapter::delete_drawer failed")?
+            .check()
+            .context("SurrealDB rejected the drawer deletion")?;
         Ok(())
     }
 
@@ -177,7 +187,7 @@ impl StorageBackend for PalaceAdapter {
         let db = self.db()?;
         let id_owned = id.to_string();
         let mut resp = db
-            .query("SELECT * FROM type::thing('drawers', $id)")
+            .query("SELECT * FROM type::record('drawers', $id)")
             .bind(("id", id_owned))
             .await
             .context("PalaceAdapter::get_drawer failed")?;

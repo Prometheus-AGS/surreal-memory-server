@@ -58,7 +58,7 @@ bag of embeddings:
   with the sources archived rather than deleted
 
 The MCP surface exposes **59 tools** across these areas, and the REST API covers the
-same ground. Built and tested against SurrealDB **4.0.0**.
+same ground. Targets SurrealDB **4.1.5**.
 
 ## Where to start
 

@@ -1,16 +1,17 @@
 {
   "schemaVersion": "2",
   "generatedBy": "kbd-runtime",
-  "sourceRevision": 21,
-  "derivedRevision": 21,
+  "projectionContractVersion": 2,
+  "sourceRevision": 53,
+  "derivedRevision": 53,
   "frontier": {
-    "fa91ef8b-263d-4bc4-8d16-13f71ac4a62b": 21
+    "fa91ef8b-263d-4bc4-8d16-13f71ac4a62b": 53
   },
   "conflictCount": 0,
   "phase": "write-path-reliability",
   "phaseId": "write-path-reliability",
   "parentPhase": null,
-  "last_updated": "2026-08-26T06:17:21.138079Z",
+  "last_updated": "2026-09-27T02:13:21.813467Z",
   "last_updated_by": "kbd-runtime",
   "changes_total": 3,
   "changes_completed": 3,
@@ -22,6 +23,35 @@
       "completed": 3,
       "total": 3,
       "status": "COMPLETE"
+    },
+    "evidence": {
+      "status": "NOT_TRACKED",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "status": "NOT_TRACKED",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "status": "NOT_TRACKED",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "completionScopes": {
+    "completion": "phase",
+    "runCompletion": "run"
+  },
+  "runCompletion": {
+    "scope": "run",
+    "runId": "project-20260826T061706Z",
+    "primaryCounter": "implementation",
+    "implementation": {
+      "completed": 19,
+      "total": 26,
+      "status": "IN_PROGRESS"
     },
     "evidence": {
       "status": "PENDING",
