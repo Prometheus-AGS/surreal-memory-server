@@ -1,0 +1,12 @@
+{
+  "phaseId": "surrealdb-3x-connection-model",
+  "disposition": "CLOSED_SUPERSEDED",
+  "contractAmendments": 1,
+  "contractCausedBlocked": ["DB-3"],
+  "preLaunchBlocked": ["DB-2"],
+  "notExercised": ["DB-4"],
+  "firstRunFailures": 1,
+  "repairAttempts": { "used": 1, "allowed": 1 },
+  "postClosureEscapes": null,
+  "finalReviewFindings": null
+}

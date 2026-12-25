@@ -4,6 +4,10 @@ The [adopted contract](adopted-contract.json) binds revision 3. Use the
 [runtime projection](progress.json) for current task state. Local implementation
 is separate from B4 verification, release and peer adoption.
 
+[Closed as superseded](closure-packet.md) by D-005. See the [reflection](reflection.md).
+The earlier checkpoints describe historical work only. The raw files remain
+local. Evidence links below refer to the original Git snapshot.
+
 ## Current scope, 2026-12-25
 
 The operator retained the version pins, deployment configuration, both
@@ -25,7 +29,7 @@ verification work were withdrawn. The original tests were restored from
 
 The original suite compiles Palace but does not exercise it directly.
 The retained adapter and context match the source hashes from the
-[earlier Palace observation](evidence/surreal-415/DB-2.json). That run
+[earlier Palace observation](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-2.json). That run
 recorded no additional attaches or sign-ins during 32 status reads,
 followed the replacement connection and rejected writes while unavailable.
 It did not exercise a rejected delete statement.
@@ -97,21 +101,21 @@ On 2026-12-24 the operator approved the completion amendment and authorized B4.
 Binding revision 2 supersedes revision 1, with no scenario or budget changes.
 The approved digest is
 `f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046`.
-The [candidate](evidence/b4/candidate.json) records the working source hashes
-and local server binary. The [results](evidence/b4/boundary-results.json)
-summarize the immutable [item receipts](evidence/items/). The partial report
+The [candidate](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b4/candidate.json) records the working source hashes
+and local server binary. The [results](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b4/boundary-results.json)
+summarize the immutable [item receipts](https://github.com/Prometheus-AGS/surreal-memory-server/tree/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/items/). The partial report
 stays with the B4 evidence so that a classic whole-phase entry for DB-4 does
 not turn its unattempted first run into a repair.
 
 - The locked workspace build passed. The linker warned about unwind metadata
-  size. [DB-1](evidence/surreal-415/DB-1.json) demonstrated matching releases
+  size. [DB-1](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-1.json) demonstrated matching releases
   and scoped recall in both modes. The checker rejected each mutation.
 - DB-2 stopped before launch because another workspace had an active Cargo
   process. No Palace result exists. The worklist requests B5, but the installed
   owner-decision tool requires a failed or interrupted dispatch and refuses
   this blocked receipt. Keep the original status and resolve this with the KBD
   maintainers. The other workspace was left untouched.
-- [DB-3](evidence/surreal-415/DB-3.json) observed the cancelled ledger task and
+- [DB-3](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-3.json) observed the cancelled ledger task and
   successful ordinary read. The three log positions were all zero. The checker
   and its dependent control exited 2, so distinct WebSockets remain unproven.
   The driver cleaned up its disposable server and store. The exact cause of
@@ -126,13 +130,13 @@ not turn its unattempted first run into a repair.
 
 On 2026-12-25 the operator [authorized](boundary-authorization.json) one
 DB-3 B5 repair. Only the shared verification driver changed between the
-[B4](evidence/b4/candidate.json) and [B5](evidence/b5/candidate.json)
+[B4](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b4/candidate.json) and [B5](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b5/candidate.json)
 candidates. An independent reviewer checked the logging repair statically.
 Both locked builds passed with the existing linker warning about unwind
-metadata size. The [checkpoint](evidence/b5/boundary-results.json) includes
+metadata size. The [checkpoint](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b5/boundary-results.json) includes
 the actual boundaries, receipts and control comparisons for both results.
 
-- [DB-3 passed at B5](evidence/surreal-415/DB-3-repair-1.json). The 4.1.5
+- [DB-3 passed at B5](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-3-repair-1.json). The 4.1.5
   server parser reads the inherited `RUST_LOG=warn` ahead of CLI filters.
   The disposable server now clears that override and records RPC spans to a
   private JSON log. The last read event arrived after the final offset sample.
@@ -140,18 +144,18 @@ the actual boundaries, receipts and control comparisons for both results.
   Cancelling the client task preserved the ordinary read of `cobalt orchard`.
   The checker rejected the same-ID control. This measures client cancellation,
   without asserting when the server stops its pending work.
-- [DB-2 passed at B4](evidence/surreal-415/DB-2.json). The original native
+- [DB-2 passed at B4](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-2.json). The original native
   build gate reported a Cargo conflict, zero duration and no child exit.
-  An isolated copy of pack 1.25.1 used a [one-time patch](evidence/b5/db2-prestart.patch)
+  An isolated copy of pack 1.25.1 used a [one-time patch](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b5/db2-prestart.patch)
   to check the original attempt and observation hashes, bound command and
   canonical gate receipt before allowing the first launch. Both attempts
-  remain in the [ledger](evidence/items/DB-2/). The installed pack was
+  remain in the [ledger](https://github.com/Prometheus-AGS/surreal-memory-server/tree/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/items/DB-2/). The installed pack was
   unchanged and its standard recorder and closure evaluator accept this result.
   All 32 status reads saw one drawer. The log recorded 98 queries with no
   attaches or sign-ins after warmup. The companion library fixture exercised
   production reconnect across two namespaces and rejected writes in both
   injected unavailable states. The stale-marker control was rejected.
-- [DB-1](evidence/surreal-415/DB-1.json) retains its original pass. Its
+- [DB-1](https://github.com/Prometheus-AGS/surreal-memory-server/blob/65e5516ab2be4fbc159d903f443aff047ba14793/.kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-1.json) retains its original pass. Its
   source digest for the shared driver changed, so the worklist reopened it.
   The sole repair was spent on DB-3. Pack 1.25.1 requires a failed or
   interrupted attempt to issue ordinary B5 authority. Revalidation needs

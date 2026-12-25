@@ -2,10 +2,10 @@
   "schemaVersion": "5",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 111,
-  "derivedRevision": 111,
+  "sourceRevision": 114,
+  "derivedRevision": 114,
   "frontier": {
-    "e1a2acfb-4538-4300-bd7c-4474637ef80e": 58,
+    "e1a2acfb-4538-4300-bd7c-4474637ef80e": 61,
     "fa91ef8b-263d-4bc4-8d16-13f71ac4a62b": 53
   },
   "conflictCount": 0,
@@ -34,9 +34,9 @@
   "implementationCompleted": 22,
   "implementationTotal": 26,
   "planRevision": 3,
-  "revision": 111,
+  "revision": 114,
   "exactNextCommand": "Align the Rust SDK, schema types and isolated server fixtures with SurrealDB 4.1.5 before verification.",
   "nextChange": null,
   "nextTask": null,
-  "updatedAt": "2026-12-25T13:38:27.982483Z"
+  "updatedAt": "2026-12-25T18:08:36.186251Z"
 }

@@ -5,18 +5,17 @@ Position: surrealdb-connection-architecture › surrealdb-3x-connection-model �
 Progress: changes 8/8
 <!-- /prometheus-position -->
 
-## SurrealDB 4.1.5
+## SurrealDB 4.1.5 — CLOSED_SUPERSEDED
 
-The operator confirmed the [upgrade and both Palace fixes](../openspec/changes/c4-palace-session/proposal.md#user-stories).
-The [current plan](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/plan.md) keeps the original integration tests.
-The SDK, schema types and all three deployment examples target 4.1.5.
-The locked workspace build and all 37 original library integration tests passed.
+[Decision D-005](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/closure-packet.md) closed the child phase at revision
+114. The signed disposition takes precedence over the last execute-stage
+pointer. [Reflection](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/reflection.md) is complete. No successor has started.
 
-The [revision 111 projection](current-waypoint.json), [signed contract](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/adopted-contract.json)
-and [earlier results](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/b5/boundary-results.json) record the
-previous broader phase. The operator withdrew the extra verification work
-from this upgrade. Do not dispatch the former checker or load runs.
-See the [execution record](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/execution.md) for the scoped verification.
+The [scoped upgrade](phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/execution.md#upgrade-verification) was pushed
+at `65e5516` with both [Palace fixes](../openspec/changes/c4-palace-session/proposal.md#user-stories).
+The locked build and 37 original integration tests passed. The broader
+contract was superseded. DB-4 was withdrawn without a load run.
+Raw evidence stays local to the original checkout.
 
 ## Related records
 

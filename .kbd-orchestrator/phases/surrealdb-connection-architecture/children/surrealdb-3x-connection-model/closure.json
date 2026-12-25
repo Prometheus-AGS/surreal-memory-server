@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "kbd.closure-view",
+  "generatedAt": "2026-12-25T18:08:36.603Z",
+  "authority": "derived view; the canonical disposition recorded by prometheus kbd phase close is authoritative",
+  "phaseId": "surrealdb-3x-connection-model",
+  "contractVersion": "2",
+  "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+  "operatorExit": {
+    "schemaVersion": "1",
+    "kind": "kbd.scope-authority",
+    "namespace": "prometheus-kbd-scope-amendment",
+    "action": "supersede-exit",
+    "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+    "runId": "project-20260826T061706Z",
+    "phaseId": "surrealdb-3x-connection-model",
+    "boundContractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046",
+    "operatorDecision": {
+      "reference": "D-005",
+      "text": "Close the current phase as CLOSED_SUPERSEDED, complete the reflection, and remove the 53 evidence files from Git tracking while preserving them locally. Commit and push the cleanup. Do not start the GitHub issues yet."
+    },
+    "exercised": [
+      {
+        "id": "DB-1",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/items/DB-1/0001-2337c75cca5b/observation.json",
+            "sha256": "570c0ee0f1b7383f7916bdf3383a3c38fb7e3070ef8ec354a5422a730e9aad71"
+          },
+          {
+            "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-1.json",
+            "sha256": "bf4f6a7acf838fbf1ad78b24d1a8bd37886d1d435554d98db81355bf75fe6c75"
+          }
+        ],
+        "scopeRefs": [
+          "Matching releases and scoped storage"
+        ]
+      },
+      {
+        "id": "DB-2",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/items/DB-2/0002-1e051dbf5633/observation.json",
+            "sha256": "7aa706fe513b1b40247099cc039c6114849d45c083b4106d3fd20e6c4bb04585"
+          },
+          {
+            "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-2.json",
+            "sha256": "aa1103cb73e2092dd09011150907357ca864505bbdda12ed7fddaa78d974f19b"
+          }
+        ],
+        "scopeRefs": [
+          "Palace session reuse across reconnect"
+        ]
+      },
+      {
+        "id": "DB-3",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/items/DB-3/0002-eaca39205e9d/observation.json",
+            "sha256": "44173bc6c9e5f3efdae672babdc2328744ed0daadbee8d192e2199fb2d2232fa"
+          },
+          {
+            "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/evidence/surreal-415/DB-3-repair-1.json",
+            "sha256": "ee9e48bb0464d4a633b9254787c79c62cc9f4f8085aa5f01ac63390039f58090"
+          }
+        ],
+        "scopeRefs": [
+          "Independent ledger transport"
+        ]
+      }
+    ],
+    "withdrawn": [
+      {
+        "id": "DB-4",
+        "kind": "scenario",
+        "destination": "surrealdb-connection-architecture"
+      },
+      {
+        "id": "Complete mixed traffic evidence",
+        "kind": "scope",
+        "destination": "surrealdb-connection-architecture"
+      }
+    ],
+    "budgetAccounting": {
+      "class": "estimated",
+      "values": {
+        "firstRunFailures": 1,
+        "repairAttempts": 1,
+        "timeMinutes": 116
+      }
+    },
+    "limits": [
+      "DB-1, DB-2 and DB-3 verdicts apply only to their original candidates. The restored tests and removed checker invalidate carry-forward to the published tree.",
+      "The scoped upgrade passed the locked build and 37 original integration tests. These did not directly exercise Palace or a rejected delete.",
+      "DB-4 was never run. Its parent destination records the withdrawal only. No successor, issue work, benchmark, certification or deployment is authorized.",
+      "The budget estimate covers the recorded B4 and recovery windows. Prior usage and total tool calls are unknown."
+    ],
+    "reason": "Operator withdrew the broader connection verification scope after the 4.1.5 upgrade and both Palace fixes shipped in Git. Preserve the historical observations and close without claiming full acceptance.",
+    "approver": "travis@tribehealthsolutions.com",
+    "timestamp": "2026-12-25T18:08:23Z",
+    "nonce": "03ee2cc97b4dd7edc9c764b1b2649ba3"
+  },
+  "evidenceDigest": null,
+  "disposition": "CLOSED_SUPERSEDED",
+  "reason": "operator-decision",
+  "states": {
+    "implementationComplete": true,
+    "behaviorAccepted": false,
+    "releaseEligible": false,
+    "releaseAuthorized": false
+  },
+  "method": {
+    "name": "VLBV",
+    "source": "project-pin",
+    "deviation": null
+  },
+  "executedBy": null,
+  "candidate": {
+    "status": "not-recorded",
+    "recorded": null,
+    "current": null,
+    "reason": "boundary-results.json records no candidate"
+  },
+  "venue": null,
+  "preAuthorizationArtifacts": {
+    "status": "no-globs",
+    "authorizedAt": "2026-12-24T09:19:57.255Z",
+    "globs": [],
+    "scanned": 0,
+    "artifacts": []
+  },
+  "scenarios": [
+    {
+      "id": "DB-1",
+      "name": "Matching releases and scoped storage",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Read back the saved memory with its original scope on both engines.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server",
+        "SurrealKV"
+      ]
+    },
+    {
+      "id": "DB-2",
+      "name": "Palace session reuse across reconnect",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Keep reads and writes on the current session even after connection replacement.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server"
+      ]
+    },
+    {
+      "id": "DB-3",
+      "name": "Independent ledger transport",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Memory reads survive cancellation of a ledger request.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server"
+      ]
+    },
+    {
+      "id": "DB-4",
+      "name": "Complete mixed traffic evidence",
+      "actor": "Memory service operator and library consumer",
+      "usefulOutcome": "Measure actual mixed-load reliability and read latency in server and embedded production modes.",
+      "mandatory": true,
+      "verdict": "WITHDRAWN",
+      "currentCandidateVerdict": "WITHDRAWN",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live deployment, UAR certification or inference quality claim."
+      ],
+      "substitutedBoundaries": [
+        "Deterministic test embeddings for storage behavior"
+      ],
+      "realCollaborators": [
+        "surreal-memory",
+        "SurrealDB 4.1.5 WebSocket server",
+        "SurrealKV"
+      ]
+    }
+  ]
+}

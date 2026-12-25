@@ -1,0 +1,21 @@
+{
+  "stage": "reflect",
+  "completedAt": "2026-12-25T18:11:16Z",
+  "outputs": [
+    "reflection.md",
+    "accuracy.json",
+    "closure-packet.md",
+    "closure.json"
+  ],
+  "nextStage": null,
+  "summaryForNext": "D-005 closed the child as CLOSED_SUPERSEDED. DB-4 was withdrawn. No successor authorized.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+    "runId": "project-20260826T061706Z",
+    "phaseId": "surrealdb-3x-connection-model",
+    "planRevision": 3,
+    "contractDigest": "f0adb7664c137585c5bc1ad5943c1acd68fbe24440968dd77ef6bff11572b046"
+  }
+}

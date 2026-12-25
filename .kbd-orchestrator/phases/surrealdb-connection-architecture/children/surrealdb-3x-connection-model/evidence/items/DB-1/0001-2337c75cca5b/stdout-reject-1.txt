@@ -1,4 +1,0 @@
-Rejected DB-1 ['release', 'server']
-Rejected DB-1 ['server', 'agent']
-Rejected DB-1 ['embedded', 'a']
-Rejected DB-1 ['server', 'b']

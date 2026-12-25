@@ -1,6 +1,6 @@
 # Derived method context
 
-Method: VLBV (project-pin); phase: surrealdb-3x-connection-model; revision: 85; status: RESOLVED_REFERENCES.
+Method: VLBV (project-pin); phase: surrealdb-3x-connection-model; revision: 114; status: RESOLVED_REFERENCES.
 
 This is a recovery index, not execution permission. Resolve current canonical decisions and contract before dependent action.
 
@@ -8,12 +8,12 @@ This is a recovery index, not execution permission. Resolve current canonical de
 {
   "schemaVersion": 1,
   "kind": "kbd.derived-method-context",
-  "generatedAt": "2026-12-24T09:19:55.720Z",
+  "generatedAt": "2026-12-25T18:11:17.055Z",
   "authority": "derived-read-only-index; canonical signed decisions, phase binding, contract and governing host policy remain authority",
   "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
   "runId": "project-20260826T061706Z",
   "phaseId": "surrealdb-3x-connection-model",
-  "sourceRevision": 85,
+  "sourceRevision": 114,
   "phaseDirectory": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model",
   "contract": {
     "path": ".kbd-orchestrator/phases/surrealdb-connection-architecture/children/surrealdb-3x-connection-model/adopted-contract.json",
@@ -115,7 +115,11 @@ This is a recovery index, not execution permission. Resolve current canonical de
       "tokenFallback": "Use the elapsed-time and tool ceilings, whichever arrives first.",
       "exhaustion": "Checkpoint and mark BLOCKED. Stop after one distinct first-run failure. B5 needs separate approval."
     },
-    "consumption": "UNKNOWN; recover original canonical/evidence receipts before execution"
+    "consumption": {
+      "firstRunFailures": 1,
+      "repairAttempts": 1,
+      "timeMinutes": 116
+    }
   },
   "unresolved": {
     "boundaryObligations": {},
