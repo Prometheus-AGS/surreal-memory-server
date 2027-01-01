@@ -6,22 +6,63 @@ sidebar_position: 1
 
 # MCP Tools
 
-The server exposes **59 tools**, grouped by concern. All are available over
-stdio and HTTP.
+Use `tools/list` to discover the tools available in your build. The default
+build registers 52 tools. The `palace` feature adds seven. Only the tools
+capability is advertised. An unsupported request such as `resources/list`
+receives JSON-RPC error `-32601`.
+
+## Protocol support
+
+This matrix describes the implementation for [issue #66](https://github.com/Prometheus-AGS/surreal-memory-server/issues/66).
+Runtime qualification is pending for all rows.
+
+| Client | Transport | Connection model |
+|---|---|---|
+| [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/lifecycle) | stdio or `POST /mcp/http` | Send per-request metadata. Use `server/discover` for versions and capabilities. No initialization or HTTP session ID is needed. |
+| MCP 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 | stdio or legacy negotiation on `/mcp/http` | SDK handshake revisions. The compatibility check targets 2025-03-26. Use the negotiated version and retain the returned session ID over HTTP. |
+| Legacy SSE | `GET /mcp/sse` then `POST /mcp/messages?sessionId=…` | Keep the event reader open, post to its endpoint and initialize. Each accepted POST returns 202. Read replies from the event stream. |
+
+The server pins [rmcp and rmcp-macros 3.17.0](https://github.com/modelcontextprotocol/rust-sdk/releases/tag/rmcp-v3.17.0).
+The lockfile resolves schemars 1.2.1, sse-stream 0.2.6, Axum 0.8.8,
+Tower 0.5.3, Tokio 1.54.1, tokio-stream 0.1.18 and tokio-util 0.7.20.
+The [A2A endpoints](./rest-api.md#a2a) are placeholders. A2A 1.0.1 and
+AG-UI 1.0 are unsupported.
 
 ## Connecting
 
-| Transport | Endpoint |
-|---|---|
-| stdio | run the binary as the MCP server process |
-| streamable HTTP | `POST /mcp/http` |
-| legacy SSE | `GET /mcp/sse`, then `POST /mcp/messages?sessionId=…` |
+Stdio is a trusted local transport. In `AUTH_MODE=jwt`, send a service
+credential in `Authorization: Bearer <token>` on **every** HTTP request.
+The server challenges missing or invalid credentials with HTTP 401 and
+`WWW-Authenticate: Bearer`. User-restricted credentials cannot use MCP.
+Token issuance, refresh and enterprise-managed authorization are outside
+this server. A legacy session belongs to the verified tenant and subject
+that opened it. See [authentication](../guides/authentication.md#mcp-sessions).
 
-Over HTTP, `initialize` returns an `mcp-session-id` header; send it on every later
-request, and send `notifications/initialized` before the first tool call. In
-`AUTH_MODE=jwt` each request also carries `Authorization: Bearer <token>`, and the
-session belongs to the principal that opened it
-([details](../guides/authentication.md#mcp-sessions)).
+### Current clients
+
+This example uses the default loopback configuration. For stdio, send the
+same JSON-RPC object on one line. For [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http),
+match the version and method headers to the body. On `tools/call`, also
+send `Mcp-Name` matching the tool name.
+
+```bash
+curl -N http://127.0.0.1:3001/mcp/http \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: server/discover' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{
+    "io.modelcontextprotocol/protocolVersion":"2026-07-28",
+    "io.modelcontextprotocol/clientInfo":{"name":"memory-client","version":"1"},
+    "io.modelcontextprotocol/clientCapabilities":{}}}}'
+```
+
+Keep the metadata on subsequent requests. For example, to list tools,
+set the header and method to `tools/list` and choose a fresh request ID.
+
+### Legacy clients
+
+On Streamable HTTP, send the session ID on subsequent requests and send
+`notifications/initialized` before calling a tool. An accepted notification
+has an empty HTTP 202 response.
 
 ```bash
 U=http://127.0.0.1:3001/mcp/http
@@ -41,8 +82,42 @@ curl -s -X POST $U "${H[@]}" -H "mcp-session-id: $SID" -d '{"jsonrpc":"2.0","id"
     "content":"Alice prefers dark mode","user_id":"alice","categories":["preference"]}}}'
 ```
 
-Responses arrive as server-sent events (`data: {...}`); the tool's output is in
-`result.content[0].text`.
+## Reading memory results
+
+Match responses by JSON-RPC ID. Check for an RPC error or `result.isError`
+before reading data. The following tools support clients that consume only
+`result.structuredContent`. Legacy clients can still read `result.content[0].text`.
+
+| Tool | Structured fields | Legacy text |
+|---|---|---|
+| `add_memory`, `get_memory`, `update_memory` | `memory` contains the record, including its ID, scope and available metadata. A missing read gives `null`. | Record JSON or `null` |
+| `delete_memory` | `id` and `deleted: true` | `Memory '<id>' deleted` |
+| `search_memories`, `hybrid_search_memories` | `memories` in result order, with embeddings only on request | JSON array |
+| `get_all_memories` | `memories`, `next_cursor`, `has_more` | Compact page JSON |
+| `get_memory_history` | `history` in stored order | JSON array |
+
+Follow a cursor with the same tenant and filters. Keep pages private. The
+1 MiB soft budget applies to the page's memory array. A single oversized
+record can appear alone. The HTTP envelope carries both encodings, so its
+total byte count can exceed that budget.
+
+## Interruptions and rollback
+
+Keep the progress token unique among outstanding calls. Slow tools with
+heartbeat support report progress every five seconds when a token is
+supplied. Cancellation can stop pending reads. If a write loses its reply,
+check the stored record and history before deciding whether to retry.
+Reconnecting does not submit a write again. A JSON-RPC ID does not make
+a resubmitted write idempotent.
+
+Close event streams and the client's stdin pipe on shutdown. The server
+allows outstanding work to drain within the configured operation deadline.
+Blocking stdin on platforms without nonblocking pipe support may require
+EOF. A forced stop leaves unacknowledged write outcomes uncertain.
+
+To roll back this protocol change, restore the server binary built from
+`fcaa897` with its matching manifest and lockfile (rmcp 1.4.0 at `a64be231`).
+Return clients to legacy initialization. The memory schema is unchanged.
 
 ## Scoped memory
 

@@ -2,10 +2,10 @@ use anyhow::Result;
 use rmcp::{
     ErrorData as McpError, RoleServer, ServerHandler, ServiceExt,
     handler::server::{router::tool::ToolRouter, wrapper::Parameters},
-    model::{CallToolResult, ServerCapabilities, ServerInfo},
+    model::{CallToolResult, Implementation, ServerCapabilities, ServerConfig},
     service::RequestContext,
     tool, tool_handler, tool_router,
-    transport::stdio,
+    transport::stdio_pipes,
 };
 use std::sync::Arc;
 
@@ -30,6 +30,7 @@ use handlers::{
     TaskStreamNameParams, TimeParams, UpdateMemoryParams, UpdateTaskStepStatusParams,
 };
 
+#[cfg(feature = "palace")]
 use handlers::{
     PalaceDeleteParams, PalaceHybridSearchParams, PalaceIngestParams, PalaceRecallParams,
     PalaceSearchParams, PalaceWakeUpParams,
@@ -38,10 +39,6 @@ use handlers::{
 #[derive(Clone)]
 pub struct MemoryMcpServer {
     handler: Arc<MemoryHandler>,
-    #[expect(
-        dead_code,
-        reason = "rmcp's tool_handler macro consumes this field from generated code"
-    )]
     tool_router: ToolRouter<MemoryMcpServer>,
 }
 
@@ -55,9 +52,41 @@ impl MemoryMcpServer {
     }
 
     pub async fn run(self) -> Result<()> {
-        let service = self.serve(stdio()).await?;
-        service.waiting().await?;
+        self.run_until(std::future::pending()).await
+    }
+
+    pub async fn run_until(self, shutdown: impl Future<Output = ()>) -> Result<()> {
+        tokio::pin!(shutdown);
+        let service = tokio::select! {
+            _ = &mut shutdown => return Ok(()),
+            service = self.serve(stdio_pipes()) => service?,
+        };
+        let cancel = service.cancellation_token();
+        let waiting = service.waiting();
+        tokio::pin!(waiting);
+        tokio::select! {
+            result = &mut waiting => { result?; }
+            _ = shutdown => {
+                cancel.cancel();
+                waiting.await?;
+            }
+        }
         Ok(())
+    }
+}
+
+// A cancelled read can drop its storage future. Dropping a write cannot
+// establish whether it committed, so writes keep their original lifecycle.
+async fn memory_read(
+    ctx: RequestContext<RoleServer>,
+    read: impl Future<Output = Result<CallToolResult, McpError>>,
+) -> Result<CallToolResult, McpError> {
+    tokio::select! {
+        biased;
+        _ = ctx.ct.cancelled() => Ok(CallToolResult::error(vec![
+            rmcp::model::ContentBlock::text("Memory read cancelled"),
+        ])),
+        result = read => result,
     }
 }
 
@@ -218,8 +247,9 @@ impl MemoryMcpServer {
     async fn get_memory(
         &self,
         Parameters(params): Parameters<MemoryIdParams>,
+        ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, McpError> {
-        self.handler.get_memory(params).await
+        memory_read(ctx, self.handler.get_memory(params)).await
     }
 
     #[tool(
@@ -256,8 +286,9 @@ impl MemoryMcpServer {
     async fn get_all_memories(
         &self,
         Parameters(params): Parameters<GetAllMemoriesParams>,
+        ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, McpError> {
-        self.handler.get_all_memories(params).await
+        memory_read(ctx, self.handler.get_all_memories(params)).await
     }
 
     #[tool(
@@ -266,16 +297,18 @@ impl MemoryMcpServer {
     async fn search_memories(
         &self,
         Parameters(params): Parameters<SearchMemoriesParams>,
+        ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, McpError> {
-        self.handler.search_memories(params).await
+        memory_read(ctx, self.handler.search_memories(params)).await
     }
 
     #[tool(description = "Get the full edit history of a memory (all versions).")]
     async fn get_memory_history(
         &self,
         Parameters(params): Parameters<MemoryIdParams>,
+        ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, McpError> {
-        self.handler.get_memory_history(params).await
+        memory_read(ctx, self.handler.get_memory_history(params)).await
     }
 
     // ── TaskStreams ───────────────────────────────────────────────────────────
@@ -498,8 +531,9 @@ impl MemoryMcpServer {
     async fn hybrid_search_memories(
         &self,
         Parameters(params): Parameters<HybridSearchParams>,
+        ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, McpError> {
-        self.handler.hybrid_search_memories(params).await
+        memory_read(ctx, self.handler.hybrid_search_memories(params)).await
     }
 
     #[tool(description = "Compress memories older than N days into a single summary memory.")]
@@ -576,6 +610,7 @@ impl MemoryMcpServer {
 
     // ── Palace (Memory Palace) ───────────────────────────────────────────────
 
+    #[cfg(feature = "palace")]
     #[tool(
         description = "Load palace identity context (L0 identity + L1 essential story). Call at conversation start to prime the agent with persistent identity."
     )]
@@ -586,6 +621,7 @@ impl MemoryMcpServer {
         self.handler.palace_wake_up(params).await
     }
 
+    #[cfg(feature = "palace")]
     #[tool(
         description = "On-demand recall of palace drawers (L2 layer). Returns formatted context filtered by wing/room."
     )]
@@ -596,6 +632,7 @@ impl MemoryMcpServer {
         self.handler.palace_recall(params).await
     }
 
+    #[cfg(feature = "palace")]
     #[tool(
         description = "Deep semantic search across palace drawers (L3 layer). Returns formatted context text matching the query."
     )]
@@ -606,6 +643,7 @@ impl MemoryMcpServer {
         self.handler.palace_search(params).await
     }
 
+    #[cfg(feature = "palace")]
     #[tool(
         description = "Ingest content into the memory palace. Stores it as a drawer in the specified wing/room/hall with importance weighting."
     )]
@@ -617,6 +655,7 @@ impl MemoryMcpServer {
         run_with_progress(&ctx, "palace_ingest", self.handler.palace_ingest(params)).await
     }
 
+    #[cfg(feature = "palace")]
     #[tool(description = "Delete a drawer from the memory palace by its record ID.")]
     async fn palace_delete(
         &self,
@@ -625,6 +664,7 @@ impl MemoryMcpServer {
         self.handler.palace_delete(params).await
     }
 
+    #[cfg(feature = "palace")]
     #[tool(
         description = "Get palace status: total drawers, wings, rooms, and identity loading state."
     )]
@@ -632,6 +672,7 @@ impl MemoryMcpServer {
         self.handler.palace_status().await
     }
 
+    #[cfg(feature = "palace")]
     #[tool(
         description = "Unified hybrid search across memories, entities, and palace drawers. Results are merged via Reciprocal Rank Fusion scoring."
     )]
@@ -643,10 +684,14 @@ impl MemoryMcpServer {
     }
 }
 
-#[tool_handler]
+#[tool_handler(router = self.tool_router)]
 impl ServerHandler for MemoryMcpServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new(
+                env!("CARGO_PKG_NAME"),
+                env!("CARGO_PKG_VERSION"),
+            ))
             .with_instructions(
                 "Knowledge graph memory server with scoped memory, TaskStreams, Mindmaps, and Graph-RAG. \
                 Knowledge graph: create_entity/create_entities, add_observations, create_relation/create_relations, \

@@ -184,8 +184,10 @@ itself (a loopback peer). See [Durable operations](./durable-operations.md).
 
 ## MCP sessions
 
-Streamable HTTP (`/mcp/http`) and the legacy SSE endpoints (`/mcp/sse`,
-`/mcp/messages`) bind each session to the `(tenant, sub)` that opened it. Another
+In JWT mode the server authenticates each MCP 2026-07-28 HTTP request independently.
+See the [current connection example](../reference/mcp-tools.md#current-clients).
+On Streamable HTTP (`/mcp/http`) and SSE (`/mcp/sse`, `/mcp/messages`),
+each legacy session belongs to the `(tenant, sub)` that opened it. Another
 principal presenting that session ID, even in the same tenant, is told the session
 does not exist. User-restricted tokens cannot use MCP at all.
 

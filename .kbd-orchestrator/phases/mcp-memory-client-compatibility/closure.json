@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "kind": "kbd.closure-view",
+  "generatedAt": "2026-12-30T11:59:48.907Z",
+  "authority": "derived view; the canonical disposition recorded by prometheus kbd phase close is authoritative",
+  "phaseId": "mcp-memory-client-compatibility",
+  "contractVersion": "2",
+  "contractDigest": "3ef7708f4d5a277c45e9907f67172ca65ea0b6de10ea7ab44f456f4a9a6101ae",
+  "operatorExit": {
+    "schemaVersion": "1",
+    "kind": "kbd.scope-authority",
+    "namespace": "prometheus-kbd-scope-amendment",
+    "action": "supersede-exit",
+    "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+    "runId": "project-20260826T061706Z",
+    "phaseId": "mcp-memory-client-compatibility",
+    "boundContractDigest": "3ef7708f4d5a277c45e9907f67172ca65ea0b6de10ea7ab44f456f4a9a6101ae",
+    "operatorDecision": {
+      "reference": "issue-66-owner-2026-12-30",
+      "text": "Well, remove this from the fixture and close the phase"
+    },
+    "exercised": [
+      {
+        "id": "MCP-1",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/mcp-memory-client-compatibility/boundary-results.json",
+            "sha256": "38c3f2c193e1558c4f84d8db02135f50d2470af917bae07db45d695ba850dbcc"
+          }
+        ],
+        "scopeRefs": [
+          "Modern discovery"
+        ]
+      },
+      {
+        "id": "MCP-2",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/mcp-memory-client-compatibility/boundary-results.json",
+            "sha256": "38c3f2c193e1558c4f84d8db02135f50d2470af917bae07db45d695ba850dbcc"
+          }
+        ],
+        "scopeRefs": [
+          "Legacy continuity"
+        ]
+      },
+      {
+        "id": "MCP-3",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/mcp-memory-client-compatibility/boundary-results.json",
+            "sha256": "38c3f2c193e1558c4f84d8db02135f50d2470af917bae07db45d695ba850dbcc"
+          }
+        ],
+        "scopeRefs": [
+          "Accurate capabilities"
+        ]
+      },
+      {
+        "id": "MCP-4",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/mcp-memory-client-compatibility/boundary-results.json",
+            "sha256": "38c3f2c193e1558c4f84d8db02135f50d2470af917bae07db45d695ba850dbcc"
+          }
+        ],
+        "scopeRefs": [
+          "Scoped memory results"
+        ]
+      },
+      {
+        "id": "MCP-5",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/mcp-memory-client-compatibility/boundary-results.json",
+            "sha256": "38c3f2c193e1558c4f84d8db02135f50d2470af917bae07db45d695ba850dbcc"
+          }
+        ],
+        "scopeRefs": [
+          "Private sessions and pages"
+        ]
+      },
+      {
+        "id": "MCP-6",
+        "verdict": "PASS",
+        "evidence": [
+          {
+            "path": ".kbd-orchestrator/phases/mcp-memory-client-compatibility/boundary-results.json",
+            "sha256": "38c3f2c193e1558c4f84d8db02135f50d2470af917bae07db45d695ba850dbcc"
+          }
+        ],
+        "scopeRefs": [
+          "Interruptions and correlation"
+        ]
+      }
+    ],
+    "withdrawn": [
+      {
+        "id": "MCP-7",
+        "kind": "scenario",
+        "destination": "https://github.com/Prometheus-AGS/surreal-memory-server/issues/66"
+      },
+      {
+        "id": "Progress and bounded delivery",
+        "kind": "scope",
+        "destination": "https://github.com/Prometheus-AGS/surreal-memory-server/issues/66"
+      },
+      {
+        "id": "MCP-8",
+        "kind": "scenario",
+        "destination": "https://github.com/Prometheus-AGS/surreal-memory-server/issues/66"
+      },
+      {
+        "id": "Support and rollback",
+        "kind": "scope",
+        "destination": "https://github.com/Prometheus-AGS/surreal-memory-server/issues/66"
+      }
+    ],
+    "budgetAccounting": {
+      "class": "estimated",
+      "values": {
+        "firstRunFailures": 5,
+        "noProgress": 0,
+        "repairAttempts": 4,
+        "timeMinutes": 175,
+        "toolCalls": 181
+      }
+    },
+    "limits": [
+      "Only the slow compression and heartbeat exercise was removed from the verification client. The original signed contract and observations remain historical evidence.",
+      "MCP-7 stopped with no eligible compression work. Its remaining delivery checks and control are unverified. MCP-8 did not run. Neither is claimed as passing. Issue 66 is the reference for residual scope only.",
+      "The final local fixture is closure/client.py, SHA-256 942233d7c9aed8a5b3f8999f01454e26b722ac282370288ff8383613b3e8c2e7. It was not executed. The original six passes apply to the recorded candidate and fixtures.",
+      "Both builds and 26 unchanged integration tests passed. There is no claim of complete acceptance, certification, live UAR verification or release authority. Budget values describe the recorded verification checkpoint."
+    ],
+    "reason": "Owner removed the long-operation fixture and requested phase closure. Preserve six verified scenarios and record remaining coverage without claiming complete acceptance.",
+    "approver": "travis@tribehealthsolutions.com",
+    "timestamp": "2026-12-30T11:59:27Z",
+    "nonce": "12e864f0dacbbc137a4f828f9fd5037e"
+  },
+  "evidenceDigest": null,
+  "disposition": "CLOSED_SUPERSEDED",
+  "reason": "operator-decision",
+  "states": {
+    "implementationComplete": true,
+    "behaviorAccepted": false,
+    "releaseEligible": false,
+    "releaseAuthorized": false
+  },
+  "method": {
+    "name": "VLBV",
+    "source": "project-pin",
+    "deviation": null
+  },
+  "executedBy": null,
+  "candidate": {
+    "status": "not-recorded",
+    "recorded": null,
+    "current": null,
+    "reason": "boundary-results.json records no candidate"
+  },
+  "venue": null,
+  "preAuthorizationArtifacts": {
+    "status": "no-globs",
+    "authorizedAt": "2026-12-26T10:18:44.140Z",
+    "globs": [],
+    "scanned": 0,
+    "artifacts": []
+  },
+  "scenarios": [
+    {
+      "id": "MCP-1",
+      "name": "Modern discovery",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Return the requested IDs, advertise 2026-07-28 and tools, and serve the list without initialize or a session ID.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-2",
+      "name": "Legacy continuity",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Negotiate the supported revision, preserve HTTP session ownership and deliver the correlated list on the original connection.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-3",
+      "name": "Accurate capabilities",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Advertise tools only, preserve input schemas, expose the seven Palace tools only in the enabled build and list each approved memory tool once.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-4",
+      "name": "Scoped memory results",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Compare structuredContent alone and legacy text separately to the stored ID, marker, scope, metadata, available provenance, update history and deletion. Preserve array order, optional embeddings, pagination and exact legacy deletion wording.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-5",
+      "name": "Private sessions and pages",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Return only each tenant’s own records with an advancing cursor. Keep tenant and subject session ownership, default denial and private responses.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-6",
+      "name": "Interruptions and correlation",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Match each delivered response to its ID and marker. Reconcile unknown effects by reading stored state. Observe at most one effect per submitted write across reconnect and no new effect from replaying a response. Preserve cancellation and stop owned work on shutdown.",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-7",
+      "name": "Progress and bounded delivery",
+      "actor": "Developer using a memory client",
+      "usefulOutcome": "Preserve the supplied token and increasing progress until termination, bodyless HTTP 202 for an accepted notification, bounded queues and existing page limits including the single oversized record exception. Resume or close cleanly.",
+      "mandatory": true,
+      "verdict": "WITHDRAWN",
+      "currentCandidateVerdict": "WITHDRAWN",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [
+        "Existing integration tests use test embeddings. Require independent wire observations for the server claim."
+      ],
+      "realCollaborators": [
+        "rmcp",
+        "surreal-memory-server",
+        "SurrealDB 4.1.5"
+      ]
+    },
+    {
+      "id": "MCP-8",
+      "name": "Support and rollback",
+      "actor": "Service operator",
+      "usefulOutcome": "Match exact versions, supported and unexercised paths, rollback revision and library-only UAR handoff. Label A2A as a placeholder and AG-UI as absent.",
+      "mandatory": true,
+      "verdict": "WITHDRAWN",
+      "currentCandidateVerdict": "WITHDRAWN",
+      "evidenceRefs": null,
+      "limitations": [
+        "No live consumer, deployment or v1 exactly-once guarantee."
+      ],
+      "substitutedBoundaries": [],
+      "realCollaborators": [
+        "Locked SDK and UAR vendoring record"
+      ]
+    }
+  ]
+}

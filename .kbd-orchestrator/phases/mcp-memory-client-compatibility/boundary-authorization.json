@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "kbd.boundary-authorization",
+  "phaseId": "mcp-memory-client-compatibility",
+  "events": [
+    {
+      "boundary": "B4",
+      "authorizedAt": "2026-12-26T10:18:44.140Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "contractDigest": "a7744307d154eda76c2839545b88d81dbf3647850c6a13f0a23ad7ddbc402f9a",
+      "reason": "Operator approved the completion amendment and authorized one B4 verification of issue #66, unchanged tests and no scope expansion."
+    },
+    {
+      "boundary": "B5",
+      "authorizedAt": "2026-12-26T15:48:58.011Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "contractDigest": "562fbe76614e066e8c99ae4c38600a8e82796d8e2c5f9dd6ebd65d89b6c91236",
+      "item": "MCP-1",
+      "reason": "Issue 66 owner authorized one B5 repair limited to verification client shutdown, rerun MCP-1 and continue MCP-2 through MCP-8. No production code, existing tests or acceptance criteria changes.",
+      "ownerApproval": {
+        "manifest": "{\"schemaVersion\":1,\"kind\":\"kbd.goal-owner-decision\",\"namespace\":\"prometheus-kbd-scope-amendment\",\"action\":\"authorize-b5\",\"approver\":\"travis@tribehealthsolutions.com\",\"projectId\":\"7831e934-53c6-4541-828b-504a430f7d9f\",\"runId\":\"project-20260826T061706Z\",\"phaseId\":\"mcp-memory-client-compatibility\",\"contractDigest\":\"562fbe76614e066e8c99ae4c38600a8e82796d8e2c5f9dd6ebd65d89b6c91236\",\"scenarioId\":\"MCP-1\",\"scenarioDigest\":\"72ff20e91f82cec088ff8607d84d6b2e84c624582c6ddb09c82b50a514c2ff53\",\"evidence\":{\"boundaryResultsSha256\":\"9930572289a56dc66eb5a461d3d74b032c128ba91be3d62fbbb2cd5d45d481f5\"}}\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsgqOvzJMpDfEY0CKRyfxixLl97\nUxT+bg/r6Jl4BBHFcAAAAecHJvbWV0aGV1cy1rYmQtc2NvcGUtYW1lbmRtZW50AAAAAAAA\nAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQPUHynmNlZXTdL5TTEU1WAmQe7MhUH\nuYDwEygaBk8AEBjOURU0zAHXHa0OFHr+SFBuOy1qYSvWvpjB2zqaonIQI=\n-----END SSH SIGNATURE-----\n"
+      }
+    },
+    {
+      "boundary": "B5",
+      "authorizedAt": "2026-12-26T18:29:14.309Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "contractDigest": "c7f9b4a68f7e24d27017005072e936a89f6bd10dd60cf902aca311ba917b8a6a",
+      "item": "MCP-3",
+      "reason": "Issue 66 owner authorized one B5 repair limited to client schema comparison against the original MCP implementation, rerun MCP-3 and continue MCP-4 through MCP-8. No production code, existing tests or acceptance criteria changes.",
+      "ownerApproval": {
+        "manifest": "{\"schemaVersion\":1,\"kind\":\"kbd.goal-owner-decision\",\"namespace\":\"prometheus-kbd-scope-amendment\",\"action\":\"authorize-b5\",\"approver\":\"travis@tribehealthsolutions.com\",\"projectId\":\"7831e934-53c6-4541-828b-504a430f7d9f\",\"runId\":\"project-20260826T061706Z\",\"phaseId\":\"mcp-memory-client-compatibility\",\"contractDigest\":\"c7f9b4a68f7e24d27017005072e936a89f6bd10dd60cf902aca311ba917b8a6a\",\"scenarioId\":\"MCP-3\",\"scenarioDigest\":\"c6ec1d00bc56285ba99f63090b8d21ae5799699857d4b7ff1ffd2f4f9b6b0f01\",\"evidence\":{\"boundaryResultsSha256\":\"bf19ba92438cc212ba7682fd80a8dec30072761c24c7127892a74cd63762bbe8\"}}\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsgqOvzJMpDfEY0CKRyfxixLl97\nUxT+bg/r6Jl4BBHFcAAAAecHJvbWV0aGV1cy1rYmQtc2NvcGUtYW1lbmRtZW50AAAAAAAA\nAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQCBr/4BOpwdUgKwfn3z/3bTPlbQ4il\ndKyi7IgjDQ63q++4PBmj+kpadYZ+fEKEJ1QJ5p15JpFAVH7k++//g8mgs=\n-----END SSH SIGNATURE-----\n"
+      }
+    },
+    {
+      "boundary": "B5",
+      "authorizedAt": "2026-12-26T18:33:36.389Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "contractDigest": "6f81345dcbefb8a67716efcde17702579c74fa271c3a8161a9bad77bc2904746",
+      "item": "MCP-4",
+      "reason": "Issue 66 owner authorized one B5 repair limited to f32 embedding comparison in the verification client, 30 more active verification minutes and 40 more tool calls, rerun MCP-4 and continue MCP-5 through MCP-8. No production code, existing tests or acceptance criteria changes.",
+      "ownerApproval": {
+        "manifest": "{\"schemaVersion\":1,\"kind\":\"kbd.goal-owner-decision\",\"namespace\":\"prometheus-kbd-scope-amendment\",\"action\":\"authorize-b5\",\"approver\":\"travis@tribehealthsolutions.com\",\"projectId\":\"7831e934-53c6-4541-828b-504a430f7d9f\",\"runId\":\"project-20260826T061706Z\",\"phaseId\":\"mcp-memory-client-compatibility\",\"contractDigest\":\"6f81345dcbefb8a67716efcde17702579c74fa271c3a8161a9bad77bc2904746\",\"scenarioId\":\"MCP-4\",\"scenarioDigest\":\"55fa2efd04c1ffa2950c79a4aa496f6662e121dd16ac75b5eb901f5b9ed13e81\",\"evidence\":{\"boundaryResultsSha256\":\"c231442d5df2b750c1b3a78cdb62320f1cca4e652da7d6050258a1151f11ea43\"}}\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsgqOvzJMpDfEY0CKRyfxixLl97\nUxT+bg/r6Jl4BBHFcAAAAecHJvbWV0aGV1cy1rYmQtc2NvcGUtYW1lbmRtZW50AAAAAAAA\nAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQO/X0ZzPrEhZvBHJd5A2Ol3/9GCZ1I\nXNBZHAco59GRun81J3QE6UQG37Tas5uDZcbgEsPoOzx5ofxa470olYHQM=\n-----END SSH SIGNATURE-----\n"
+      }
+    },
+    {
+      "boundary": "B5",
+      "authorizedAt": "2026-12-27T23:02:00.661Z",
+      "authorizer": "travis@tribehealthsolutions.com",
+      "contractDigest": "3ef7708f4d5a277c45e9907f67172ca65ea0b6de10ea7ab44f456f4a9a6101ae",
+      "item": "MCP-6",
+      "reason": "Issue 66 owner requested fixing the MCP-6 block and finishing validation. One B5 verification client repair for concurrent request correlation, retaining cancellation checks, followed by MCP-6 through MCP-8. No production, existing test or acceptance criteria changes.",
+      "ownerApproval": {
+        "manifest": "{\"schemaVersion\":1,\"kind\":\"kbd.goal-owner-decision\",\"namespace\":\"prometheus-kbd-scope-amendment\",\"action\":\"authorize-b5\",\"approver\":\"travis@tribehealthsolutions.com\",\"projectId\":\"7831e934-53c6-4541-828b-504a430f7d9f\",\"runId\":\"project-20260826T061706Z\",\"phaseId\":\"mcp-memory-client-compatibility\",\"contractDigest\":\"3ef7708f4d5a277c45e9907f67172ca65ea0b6de10ea7ab44f456f4a9a6101ae\",\"scenarioId\":\"MCP-6\",\"scenarioDigest\":\"3fb55ab4ced07d1a45595990d5cebf6284ccf352cdb5419f1dc7486af458155c\",\"evidence\":{\"boundaryResultsSha256\":\"cd8e1b42d7e0f487dba11c92bc024bed59c43b02c5bc099f2169ee094ee5552e\"}}\n",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsgqOvzJMpDfEY0CKRyfxixLl97\nUxT+bg/r6Jl4BBHFcAAAAecHJvbWV0aGV1cy1rYmQtc2NvcGUtYW1lbmRtZW50AAAAAAAA\nAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQOfKfWMHiZQFLj7peZKlZJ6YKWffbv\nHrARBI5sN4/pumvW0zF52qPcE2gEE6Vo8ardzDZvFidzOXFMVTL1GYhwo=\n-----END SSH SIGNATURE-----\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "target": "GitHub #66",
+  "source": "Owner approved C1–C4 and MCP-1 through MCP-8 with exclusions.",
+  "examples": [
+    {"class":"positive","verdict":"include","example":"A modern client discovers memory without initialization. A legacy client reads the same scoped result through text."},
+    {"class":"rare-critical","verdict":"include","example":"A writer disconnects before acknowledgement. Read back the effect without repeating the write."},
+    {"class":"rejected","verdict":"exclude","example":"A second principal borrows another session or reads its private page."},
+    {"class":"deferred","verdict":"defer","example":"Build an A2A execution engine or redesign v1 write replay."}
+  ]
+}

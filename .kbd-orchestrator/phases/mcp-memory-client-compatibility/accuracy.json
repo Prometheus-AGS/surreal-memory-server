@@ -1,0 +1,11 @@
+{
+  "phaseId": "mcp-memory-client-compatibility",
+  "disposition": "CLOSED_SUPERSEDED",
+  "contractAmendments": 6,
+  "contractCausedBlocked": ["MCP-1", "MCP-3", "MCP-4", "MCP-6", "MCP-7"],
+  "notExercised": ["MCP-8"],
+  "firstRunFailures": 5,
+  "repairAttempts": {"used": 4, "allowed": 4},
+  "postClosureEscapes": null,
+  "finalReviewFindings": null
+}

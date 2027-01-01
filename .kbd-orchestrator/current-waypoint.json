@@ -2,28 +2,26 @@
   "schemaVersion": "5",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 114,
-  "derivedRevision": 114,
+  "sourceRevision": 219,
+  "derivedRevision": 219,
   "frontier": {
-    "e1a2acfb-4538-4300-bd7c-4474637ef80e": 61,
+    "e1a2acfb-4538-4300-bd7c-4474637ef80e": 166,
     "fa91ef8b-263d-4bc4-8d16-13f71ac4a62b": 53
   },
   "conflictCount": 0,
   "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
   "runId": "project-20260826T061706Z",
   "path": [
-    "surrealdb-connection-architecture",
-    "surrealdb-3x-connection-model"
+    "mcp-memory-client-compatibility"
   ],
   "phaseIds": [
-    "surrealdb-connection-architecture",
-    "surrealdb-3x-connection-model"
+    "mcp-memory-client-compatibility"
   ],
-  "activePhaseId": "surrealdb-3x-connection-model",
-  "activePhase": "surrealdb-3x-connection-model",
-  "phase": "surrealdb-connection-architecture",
-  "parentPhase": "surrealdb-connection-architecture",
-  "childPointer": "surrealdb-3x-connection-model",
+  "activePhaseId": "mcp-memory-client-compatibility",
+  "activePhase": "mcp-memory-client-compatibility",
+  "phase": "mcp-memory-client-compatibility",
+  "parentPhase": null,
+  "childPointer": null,
   "change": null,
   "currentTask": null,
   "status": "ready",
@@ -31,12 +29,12 @@
   "stageId": "execute",
   "stageStatus": "IN_PROGRESS",
   "completionMetric": "implementation",
-  "implementationCompleted": 22,
-  "implementationTotal": 26,
+  "implementationCompleted": 23,
+  "implementationTotal": 27,
   "planRevision": 3,
-  "revision": 114,
-  "exactNextCommand": "Align the Rust SDK, schema types and isolated server fixtures with SurrealDB 4.1.5 before verification.",
+  "revision": 219,
+  "exactNextCommand": "/kbd-assess mcp-memory-client-compatibility",
   "nextChange": null,
   "nextTask": null,
-  "updatedAt": "2026-12-25T18:08:36.186251Z"
+  "updatedAt": "2026-12-30T11:59:47.588222Z"
 }

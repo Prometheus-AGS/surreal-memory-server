@@ -7,7 +7,7 @@ use crate::{
 };
 use rmcp::{
     ErrorData as McpError,
-    model::{CallToolResult, Content, ErrorCode},
+    model::{CallToolResult, ContentBlock as Content, ErrorCode},
     schemars,
 };
 use serde::{Deserialize, Serialize};
@@ -681,6 +681,19 @@ impl MemoryHandler {
 
     // ── Scoped Memory ────────────────────────────────────────────────────────
 
+    // Legacy clients parse the original value directly. Keep the structured
+    // result an object even for search arrays and a missing memory.
+    fn memory_result(field: &str, value: &impl Serialize) -> Result<CallToolResult, McpError> {
+        let text = serde_json::to_string_pretty(value)
+            .map_err(|error| Self::internal_error(error.into()))?;
+        let mut structured = serde_json::json!({});
+        structured[field] = serde_json::to_value(value)
+            .map_err(|error| Self::internal_error(error.into()))?;
+        let mut result = CallToolResult::success(vec![Content::text(text)]);
+        result.structured_content = Some(structured);
+        Ok(result)
+    }
+
     pub async fn add_memory(&self, params: AddMemoryParams) -> Result<CallToolResult, McpError> {
         params
             .validate()
@@ -690,9 +703,7 @@ impl MemoryHandler {
             .add_memory(params.into_memory())
             .await
             .map_err(Self::internal_error)?;
-        Ok(CallToolResult::success(vec![Content::text(
-            serde_json::to_string_pretty(&stored).unwrap_or_default(),
-        )]))
+        Self::memory_result("memory", &stored)
     }
 
     pub async fn get_memory(&self, params: MemoryIdParams) -> Result<CallToolResult, McpError> {
@@ -701,9 +712,7 @@ impl MemoryHandler {
             .get_memory(&params.id)
             .await
             .map_err(Self::internal_error)?;
-        Ok(CallToolResult::success(vec![Content::text(
-            serde_json::to_string_pretty(&mem).unwrap_or_else(|_| "null".to_string()),
-        )]))
+        Self::memory_result("memory", &mem)
     }
 
     pub async fn update_memory(
@@ -719,9 +728,7 @@ impl MemoryHandler {
             .update_memory(&params.id, params.update.content)
             .await
             .map_err(Self::internal_error)?;
-        Ok(CallToolResult::success(vec![Content::text(
-            serde_json::to_string_pretty(&updated).unwrap_or_default(),
-        )]))
+        Self::memory_result("memory", &updated)
     }
 
     pub async fn delete_memory(&self, params: MemoryIdParams) -> Result<CallToolResult, McpError> {
@@ -729,10 +736,12 @@ impl MemoryHandler {
             .delete_memory(&params.id)
             .await
             .map_err(Self::internal_error)?;
-        Ok(CallToolResult::success(vec![Content::text(format!(
+        let mut result = CallToolResult::success(vec![Content::text(format!(
             "Memory '{}' deleted",
             params.id
-        ))]))
+        ))]);
+        result.structured_content = Some(serde_json::json!({"id": params.id, "deleted": true}));
+        Ok(result)
     }
 
     pub async fn delete_all_memories(
@@ -781,7 +790,11 @@ impl MemoryHandler {
         // Compact, so the text stays within the page byte budget.
         let text = serde_json::to_string(&page)
             .map_err(|error| Self::internal_error(anyhow::Error::new(error)))?;
-        Ok(CallToolResult::success(vec![Content::text(text)]))
+        let mut result = CallToolResult::success(vec![Content::text(text)]);
+        result.structured_content = Some(
+            serde_json::to_value(&page).map_err(|error| Self::internal_error(error.into()))?,
+        );
+        Ok(result)
     }
 
     pub async fn search_memories(
@@ -803,13 +816,10 @@ impl MemoryHandler {
             )
             .await
             .map_err(Self::internal_error)?;
-        Ok(CallToolResult::success(vec![Content::text(
-            serde_json::to_string_pretty(&crate::api::search::lean_memories(
-                &results,
-                params.include_embeddings,
-            ))
-            .unwrap_or_default(),
-        )]))
+        Self::memory_result(
+            "memories",
+            &crate::api::search::lean_memories(&results, params.include_embeddings),
+        )
     }
 
     pub async fn get_memory_history(
@@ -821,9 +831,7 @@ impl MemoryHandler {
             .get_memory_history(&params.id)
             .await
             .map_err(Self::internal_error)?;
-        Ok(CallToolResult::success(vec![Content::text(
-            serde_json::to_string_pretty(&history).unwrap_or_default(),
-        )]))
+        Self::memory_result("history", &history)
     }
 
     // ── TaskStreams ────────────────────────────────────────────────────────────
@@ -1563,7 +1571,7 @@ impl MemoryHandler {
         &self,
         params: HybridSearchParams,
     ) -> Result<CallToolResult, McpError> {
-        match self
+        let results = self
             .storage
             .hybrid_search_memories(
                 &params.query,
@@ -1576,16 +1584,11 @@ impl MemoryHandler {
                 params.bm25_weight,
             )
             .await
-        {
-            Ok(mems) => Ok(CallToolResult::success(vec![Content::text(
-                serde_json::to_string_pretty(&crate::api::search::lean_memories(
-                    &mems,
-                    params.include_embeddings,
-                ))
-                .unwrap_or_default(),
-            )])),
-            Err(e) => Err(Self::internal_error(e)),
-        }
+            .map_err(Self::internal_error)?;
+        Self::memory_result(
+            "memories",
+            &crate::api::search::lean_memories(&results, params.include_embeddings),
+        )
     }
 
     pub async fn compress_memories(
