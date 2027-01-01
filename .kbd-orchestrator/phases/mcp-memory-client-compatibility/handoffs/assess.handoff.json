@@ -1,0 +1,11 @@
+{
+  "stage": "assess",
+  "completedAt": "2026-12-26T10:01:20Z",
+  "outputs": [
+    "assessment.md"
+  ],
+  "nextStage": "analyze",
+  "summaryForNext": "Preserve scoped legacy memory while enabling current clients.",
+  "skipped": false,
+  "skipReason": null
+}

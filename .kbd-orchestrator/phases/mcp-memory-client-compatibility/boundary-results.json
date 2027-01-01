@@ -1,0 +1,460 @@
+{
+  "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+  "runId": "project-20260826T061706Z",
+  "planRevision": 3,
+  "contractDigest": "3ef7708f4d5a277c45e9907f67172ca65ea0b6de10ea7ab44f456f4a9a6101ae",
+  "phase": "mcp-memory-client-compatibility",
+  "boundary": "B5",
+  "status": "BLOCKED",
+  "recordedAt": "2026-12-27T23:06:32Z",
+  "executedBy": {
+    "harness": "Codex",
+    "version": "unknown",
+    "model": "GPT-6"
+  },
+  "candidate": {
+    "baseHead": "fcaa8970571de6749b4d6d012c5cbb8ff988ff80",
+    "treeDigest": "7ce10e0154d587c3e7c256c4f89de789aab370bc",
+    "workingTree": "Uncommitted issue #66 candidate. Full input list in source.sha256.",
+    "defaultBinarySha256": "ce4f643f033846df098c1cc3f8dc09bfc35985a35d05263eb9fb1f14d645f151",
+    "palaceBinarySha256": "154478d65acb09a6293783576ff2e4637ff0b7d2303d42ef39ce07d7b8b82033"
+  },
+  "sourceDigests": {
+    "Cargo.lock": "e2016aaa3e69bf454d02bb89c192b43e60cd4d1ce6409eb489319613adc79771",
+    "Cargo.toml": "7a373b0e3f89a0a610c9d0aec366c656c88c51028d062feb4f526bb884209a5a",
+    "src/main.rs": "0fe074eac894094a7e9fed03e321e98276bf3a4b287efcea0216c615aded665c",
+    "src/mcp/handlers.rs": "f19b3c75c5b0f39941e50571caf100813b28ed14da0ce8cb60bbc2c21c13ddca",
+    "src/mcp/http.rs": "dd85e4dbb541da0cf86f88738a3876c1f836494baae207d148593457ed7582d0",
+    "src/mcp/mod.rs": "b7f9c243365f49ad657ea7dd0d88f1f764c90ce71f44b3d8394e7a7fefac6c84",
+    "src/mcp/progress.rs": "e7991860495d1c7676dd2ffef929e1c8f337e7a7598ae04896f3c8cf57bf4d4c",
+    "tests/auth_boundary.rs": "1c032686c0e160c3634629cdf0c715de703ab4bbea875a6fbe21d88c336e8c7a",
+    "tests/contract_alignment_test.rs": "e99cc6be61f4385ac34799ff89d8c630060e6de8acc49edf424f387d02dd0075",
+    "tests/expiry_http.rs": "5134d07a25df16073e8a64f2a0a1f9342ddbe0a5c52f189198028b3d659dafd1",
+    "tests/memory_enumeration_http.rs": "a31e7ff356351570edaf33a4d92df0953d5c9c6b09f55229ea92f853e86bf5bd",
+    "website/docs/guides/authentication.md": "95c00d1e0fb5b4d06db2cd5457e9582a3dba46feacff335f941e9322d868a84c",
+    "website/docs/reference/mcp-tools.md": "a34a2026e7dbe79444c98379ec7bdb2d339cfa6b2ee7423584dabe4fddd6fa72",
+    "website/docs/reference/rest-api.md": "19ada3206411a800b89918f20a94edef631ed383ff52e771521f4cb0e0d795be"
+  },
+  "venue": "Local macOS arm64, two Cargo jobs, serial tests, temporary embedded stores, separate loopback endpoints, synthetic credentials. No live UAR or external inference.",
+  "evidenceRoot": "/Users/gqadonis/Library/Application Support/prometheus/kbd-evidence/surreal-memory-server-66.XUkekS88",
+  "receiptManifest": "b4-receipts.sha256",
+  "receiptManifestSha256": "91095261cd2eb629ac8be7c78055ca62a4b8580cb10904dd741b5deb5a5fca35",
+  "commands": "commands.json",
+  "gates": [
+    {
+      "id": "build",
+      "gateId": "469dbc10ad3a1d5b9ac83937fa60e083b63e38b5bd43dd2ef855362046ad37df",
+      "outcome": "passed",
+      "exitCode": 0,
+      "durationMs": 3805141,
+      "revision": 158
+    },
+    {
+      "id": "integration",
+      "gateId": "4932330bbcd84565e04b6694fd9af0f08de04b97496bb56ce66ecd675023aec9",
+      "outcome": "passed",
+      "exitCode": 0,
+      "durationMs": 3610501,
+      "revision": 162
+    },
+    {
+      "id": "palace",
+      "gateId": "6ff47dbf910c69c7d0382a4daf1bb06a913e76ccfc0b5bfbe5c6aec184893663",
+      "outcome": "passed",
+      "exitCode": 0,
+      "durationMs": 46192,
+      "revision": 164
+    }
+  ],
+  "preflight": {
+    "gateId": "acfecabbff72706999af5e1471b0c5d70c03c60c3047817ebe419c7f9185a079",
+    "revision": 160,
+    "outcome": "blocked",
+    "observed": "Concurrent Cargo prevented launch. Tests ran once after Cargo cleared.",
+    "evidence": "integration.blocked-112637.out"
+  },
+  "integration": {
+    "auth_boundary": 13,
+    "contract_alignment_test": 7,
+    "expiry_http": 1,
+    "memory_enumeration_http": 5,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0
+  },
+  "scenarios": [
+    {
+      "id": "MCP-1",
+      "scopeRef": "Modern discovery",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Modern discovery",
+      "fixtureRef": "b5-1/client.py sha256 21d4969d908dec78b7b4af3a33793d3c00d38670684eb99bb896a2188f67b871",
+      "status": "PASS",
+      "attempted": "B5 rerun of discovery and unsupported revision control on both transports.",
+      "observed": "Returned requested IDs, version 2026-07-28 and tools without initialization on stdio and authenticated HTTP. Both rejected 2099-01-01 with -32022. HTTP returned 400. Read-back was empty. Shutdown response 90001 followed the assertions. Both servers exited 0. Control exited 1 as required.",
+      "evidence": [
+        "b5-1/observe-1.out",
+        "b5-1/control-1.out",
+        "b5-1/MCP-1-scenario.ndjson",
+        "b5-1/MCP-1-negativeControl.ndjson"
+      ]
+    },
+    {
+      "id": "MCP-2",
+      "scopeRef": "Legacy continuity",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Legacy continuity",
+      "fixtureRef": "b5-1/client.py sha256 21d4969d908dec78b7b4af3a33793d3c00d38670684eb99bb896a2188f67b871",
+      "status": "PASS",
+      "attempted": "First run of legacy initialization, listing and unknown-session control.",
+      "observed": "Negotiated 2025-03-26 over stdio, authenticated HTTP and SSE. HTTP accepted the initialized notification with empty 202. All three returned the correlated list. Unknown session requests returned 404 without creating a session. Both servers exited 0 and control exited 1 as required.",
+      "evidence": [
+        "b5-1/observe-2.out",
+        "b5-1/control-2.out",
+        "b5-1/MCP-2-scenario.ndjson",
+        "b5-1/MCP-2-negativeControl.ndjson"
+      ]
+    },
+    {
+      "id": "MCP-3",
+      "scopeRef": "Accurate capabilities",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Accurate capabilities",
+      "fixtureRef": "b5-2/client.py sha256 5c47f2546c104a9de0e5be36635ae1bcd7ed761b3ef048798a1e88e0da3cfd86",
+      "status": "PASS",
+      "attempted": "B5 comparison of default and Palace inventories against the original MCP parameter sets, then unsupported method control.",
+      "observed": "Only tools advertised. Unique memory tools and identical base schemas. Exactly seven Palace routes in the enabled build and none in default. Both transports returned -32601 for resources/list, HTTP status 404. Server shutdown succeeded and the control exited 1 as required.",
+      "evidence": [
+        "b5-2/observe-3.out",
+        "b5-2/control-3.out",
+        "b5-2/MCP-3-scenario.ndjson",
+        "b5-2/MCP-3-negativeControl.ndjson",
+        "b5-2/original-params.txt"
+      ]
+    },
+    {
+      "id": "MCP-4",
+      "scopeRef": "Scoped memory results",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Scoped memory results",
+      "fixtureRef": "b5-3/client.py sha256 0306748e87450cb879ffa5a115f7be32c499529cdb2c5bbce5aabe1ed95ece5d",
+      "status": "PASS",
+      "attempted": "B5 rerun of eight scoped memory operations and invalid-input controls.",
+      "observed": "Text and structured results agreed across create, read, two searches, paging, update, history and deletion. ID, scoped content, provenance, lean hits, embedding opt-in, update history, exact delete wording and absence after deletion were observed. Blank search and zero limit both returned -32602 with no result. Control exited 1 as required.",
+      "evidence": [
+        "b5-3/observe-4.out",
+        "b5-3/control-4.out",
+        "b5-3/MCP-4-scenario.ndjson",
+        "b5-3/MCP-4-negativeControl.ndjson"
+      ]
+    },
+    {
+      "id": "MCP-5",
+      "scopeRef": "Private sessions and pages",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Private sessions and pages",
+      "fixtureRef": "b5-3/client.py sha256 0306748e87450cb879ffa5a115f7be32c499529cdb2c5bbce5aabe1ed95ece5d",
+      "status": "PASS",
+      "attempted": "First run of tenant pagination, session, credential and cursor controls.",
+      "observed": "Tenant A advanced to its second record. Tenant B saw only its own record even when using the other cursor. Private no-store responses observed. Foreign tenant and subject session uses returned 404 over both HTTP routes. Missing and restricted credentials returned 401 and 403. Control exited 1 as required.",
+      "evidence": [
+        "b5-3/observe-5.out",
+        "b5-3/control-5.out",
+        "b5-3/MCP-5-scenario.ndjson",
+        "b5-3/MCP-5-negativeControl.ndjson"
+      ]
+    },
+    {
+      "id": "MCP-6",
+      "scopeRef": "Interruptions and correlation",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Interruptions and correlation",
+      "fixtureRef": "b5-4/client.py sha256 d10f36a1b45b6cb35ac2abb662e039e933f49f3111661b3c2b612e4a2d1140d0",
+      "status": "PASS",
+      "attempted": "B5 concurrent calls, cancellation, shutdown and disconnect without resubmission, followed by restart and read-back.",
+      "observed": "SDK logged cancellation and suppression of ID 3. Read 4 and write 5 matched their IDs and markers. No extra reply through clean shutdown. Baseline survived both restarts. Interrupted writes showed zero commits in the shutdown case and a single version-1 commit in the disconnect control. Read-back stayed stable. Disconnected SSE session returned 404. Control exited 1 as required.",
+      "evidence": [
+        "b5-4/observe-6.out",
+        "b5-4/control-6.out",
+        "b5-4/MCP-6-scenario.ndjson",
+        "b5-4/MCP-6-scenario-palace.log",
+        "b5-4/MCP-6-negativeControl.ndjson"
+      ]
+    },
+    {
+      "id": "MCP-7",
+      "scopeRef": "Progress and bounded delivery",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Progress and bounded delivery",
+      "fixtureRef": "b5-4/client.py sha256 d10f36a1b45b6cb35ac2abb662e039e933f49f3111661b3c2b612e4a2d1140d0",
+      "status": "BLOCKED",
+      "attempted": "First run of the slow operation fixture on the Palace binary.",
+      "observed": "Two stdio writes succeeded. Request 12 with token slow66 returned No memories to compress. No progress was observed. The fixture did not establish a slow call. Client exited 2 before the remaining assertions and control.",
+      "evidence": [
+        "b5-4/observe-7.out",
+        "b5-4/observe-7.err",
+        "b5-4/MCP-7-scenario.ndjson",
+        "b5-4/MCP-7-scenario-palace.log"
+      ]
+    },
+    {
+      "id": "MCP-8",
+      "scopeRef": "Support and rollback",
+      "oracleRef": "openspec:mcp-memory-client-compatibility#Support and rollback",
+      "fixtureRef": "b5-4/client.py sha256 d10f36a1b45b6cb35ac2abb662e039e933f49f3111661b3c2b612e4a2d1140d0",
+      "status": "NOT_EXERCISED",
+      "attempted": "None",
+      "observed": "Stopped at observe-7.",
+      "evidence": [
+        "b5-4/observe-7.err"
+      ]
+    }
+  ],
+  "cleanup": "All owned servers exited 0. Executor resumed after each hold. All stores disposable.",
+  "budgetConsumption": {
+    "source": "Prior checkpoint plus active work since 2026-12-27 22:59:50 UTC, excluding operator wait. Estimated tool calls include final reporting. Prior failures and authorized repairs retained.",
+    "values": {
+      "timeMinutes": {
+        "value": 175,
+        "class": "estimate"
+      },
+      "toolCalls": {
+        "value": 181,
+        "class": "estimate"
+      },
+      "firstRunFailures": {
+        "value": 5,
+        "class": "measured"
+      },
+      "repairAttempts": {
+        "value": 4,
+        "class": "measured"
+      },
+      "noProgress": {
+        "value": 0,
+        "class": "estimate"
+      },
+      "tokenBudget": {
+        "class": "unknown"
+      }
+    }
+  },
+  "previousBoundary": {
+    "contractDigest": "6f81345dcbefb8a67716efcde17702579c74fa271c3a8161a9bad77bc2904746",
+    "recordedAt": "2026-12-26T18:36:00Z",
+    "status": "BLOCKED",
+    "path": "/Users/gqadonis/Library/Application Support/prometheus/kbd-evidence/surreal-memory-server-66.XUkekS88/b5-4/boundary-results.json",
+    "sha256": "2bde19824617a04e50046ab04faaf21be4b0c8ed905dab5382ddccee22423794"
+  },
+  "repair": {
+    "item": "MCP-6",
+    "scope": "Match replies by outstanding request ID and content. Check that rmcp accepted cancellation of ID 3 and suppressed its response through shutdown.",
+    "authorization": "boundary-authorization.json",
+    "originalAttempt": {
+      "contractDigest": "6f81345dcbefb8a67716efcde17702579c74fa271c3a8161a9bad77bc2904746",
+      "recordedAt": "2026-12-26T18:36:00Z",
+      "status": "BLOCKED",
+      "path": "/Users/gqadonis/Library/Application Support/prometheus/kbd-evidence/surreal-memory-server-66.XUkekS88/b5-4/boundary-results.json",
+      "sha256": "2bde19824617a04e50046ab04faaf21be4b0c8ed905dab5382ddccee22423794"
+    },
+    "consumed": 1,
+    "receiptManifest": "b5-4/receipts.sha256",
+    "receiptManifestSha256": "dfe445c7376adc680edeb34693a1a12182ecddd932ecca3d46e4bb233b1762ba",
+    "client": "b5-4/client.py",
+    "gates": [
+      {
+        "id": "observe-6",
+        "gateId": "ab4c19d703c900468e8fd655e308ad96d7b548d5d9352883cdb3ccfdbb306158",
+        "outcome": "passed",
+        "exitCode": 0,
+        "durationMs": 16240,
+        "revision": 211,
+        "boundary": "B5"
+      },
+      {
+        "id": "control-6",
+        "gateId": "87caa98172d4cde8fd16735fae89470eac6a48b77a85c7a60279a052b311c759",
+        "outcome": "failed",
+        "exitCode": 1,
+        "durationMs": 13337,
+        "revision": 213,
+        "boundary": "B5"
+      },
+      {
+        "id": "observe-7",
+        "gateId": "f338bb4325e8220e405b87ab609254c3baa54d8cc99b6f7a308ce89c54c20ca0",
+        "outcome": "failed",
+        "exitCode": 2,
+        "durationMs": 34684,
+        "revision": 215,
+        "boundary": "B4"
+      }
+    ]
+  },
+  "priorRepairs": [
+    {
+      "item": "MCP-1",
+      "scope": "Client shutdown only. Complete a read-only stdio exchange before EOF if no successful non-discovery response was received.",
+      "authorization": "boundary-authorization.json",
+      "originalAttempt": {
+        "contractDigest": "a7744307d154eda76c2839545b88d81dbf3647850c6a13f0a23ad7ddbc402f9a",
+        "recordedAt": "2026-12-26T12:35:08Z",
+        "status": "BLOCKED",
+        "path": "/Users/gqadonis/Library/Application Support/prometheus/kbd-evidence/surreal-memory-server-66.XUkekS88/b5-1/boundary-results.json",
+        "sha256": "a2ba2fa4209276d045c68d566291f35a3fbe89f7f32c1411643127abd55284eb"
+      },
+      "consumed": 1,
+      "receiptManifest": "b5-1/receipts.sha256",
+      "receiptManifestSha256": "b1dfaec702f1d0e9a66ccbbdcb40c453e39ae5fb780687cd08c81f9182ba6abb",
+      "client": "b5-1/client.py",
+      "gates": [
+        {
+          "id": "observe-1",
+          "gateId": "fa8017ff2414b87ca5176fa0446b9befb2116161c1712d2ba8e80d9929f4714c",
+          "outcome": "passed",
+          "exitCode": 0,
+          "durationMs": 8741,
+          "revision": 173,
+          "boundary": "B5"
+        },
+        {
+          "id": "control-1",
+          "gateId": "71f439a88e14f4d713760b4d7e9e30e6207bf6f43175ba688df911456c9aef1b",
+          "outcome": "failed",
+          "exitCode": 1,
+          "durationMs": 8407,
+          "revision": 175,
+          "boundary": "B5"
+        },
+        {
+          "id": "observe-2",
+          "gateId": "5adeb65b555320507884a2b5616f53890a5f8608529b4154a1acebe7669a1a28",
+          "outcome": "passed",
+          "exitCode": 0,
+          "durationMs": 8627,
+          "revision": 178,
+          "boundary": "B4"
+        },
+        {
+          "id": "control-2",
+          "gateId": "28a9d8265bb30a557abd0eaa6b4f4248a47e4b79c8b446ae618abf9a0ed68464",
+          "outcome": "failed",
+          "exitCode": 1,
+          "durationMs": 8706,
+          "revision": 180,
+          "boundary": "B4"
+        },
+        {
+          "id": "observe-3",
+          "gateId": "d9f7de30ce888fe4f8671ce7b078fefd7a9094a15744d17af7a169b9dd7c3adc",
+          "outcome": "failed",
+          "exitCode": 2,
+          "durationMs": 7926,
+          "revision": 182,
+          "boundary": "B4"
+        }
+      ]
+    },
+    {
+      "item": "MCP-3",
+      "scope": "Schema comparison only. Include the MCP parameters in fcaa897 absent from the exported request bodies. Preserve exact property and required field checks.",
+      "authorization": "boundary-authorization.json",
+      "originalAttempt": {
+        "contractDigest": "562fbe76614e066e8c99ae4c38600a8e82796d8e2c5f9dd6ebd65d89b6c91236",
+        "recordedAt": "2026-12-26T15:51:13Z",
+        "status": "BLOCKED",
+        "path": "/Users/gqadonis/Library/Application Support/prometheus/kbd-evidence/surreal-memory-server-66.XUkekS88/b5-2/boundary-results.json",
+        "sha256": "0c190530be9c3b6729ace6b2c33f0ac52d2947a3d0ed79ac17b7fda060d5e27e"
+      },
+      "consumed": 1,
+      "receiptManifest": "b5-2/receipts.sha256",
+      "receiptManifestSha256": "d7dc705b0f4b491d2847dfef711f3b2a03760e21e4f971d4d785b165a6884190",
+      "client": "b5-2/client.py",
+      "gates": [
+        {
+          "id": "observe-3",
+          "gateId": "49f1bb67297992a6ab49cd5c3c2cfc847cc43be7ffcafa92cfaecece902031a3",
+          "outcome": "passed",
+          "exitCode": 0,
+          "durationMs": 28850,
+          "revision": 187,
+          "boundary": "B5"
+        },
+        {
+          "id": "control-3",
+          "gateId": "81d8b9ddcd278e6b7ab84b3b34e1ebb7a9733af0b3dbfe5d0f1a69aec414ed94",
+          "outcome": "failed",
+          "exitCode": 1,
+          "durationMs": 9277,
+          "revision": 189,
+          "boundary": "B5"
+        },
+        {
+          "id": "observe-4",
+          "gateId": "b5dbaf79adc1b417f083d74c02f755364b2e71f4fa312ca3aec4bc4ac4f4ebfa",
+          "outcome": "failed",
+          "exitCode": 2,
+          "durationMs": 11896,
+          "revision": 191,
+          "boundary": "B4"
+        }
+      ]
+    },
+    {
+      "item": "MCP-4",
+      "scope": "Compare only memory embedding components as exact f32 bytes in their original order. No other field normalization.",
+      "authorization": "boundary-authorization.json",
+      "originalAttempt": {
+        "contractDigest": "c7f9b4a68f7e24d27017005072e936a89f6bd10dd60cf902aca311ba917b8a6a",
+        "recordedAt": "2026-12-26T18:31:41Z",
+        "status": "BLOCKED",
+        "path": "/Users/gqadonis/Library/Application Support/prometheus/kbd-evidence/surreal-memory-server-66.XUkekS88/b5-3/boundary-results.json",
+        "sha256": "57373be805398803e9a7d961ccaaa84e9c0dede7be528ea665c898a0a76c5bd8"
+      },
+      "consumed": 1,
+      "receiptManifest": "b5-3/receipts.sha256",
+      "receiptManifestSha256": "53fa4f91db0a391ea765c6fba6ead7197579b8aa122a28b2361e1d4e8019c6f2",
+      "client": "b5-3/client.py",
+      "gates": [
+        {
+          "id": "observe-4",
+          "gateId": "a23f8f360802f66112ce0ebbc65c92016106ed5d80421e6f1b4b05ba73c64538",
+          "outcome": "passed",
+          "exitCode": 0,
+          "durationMs": 19917,
+          "revision": 197,
+          "boundary": "B5"
+        },
+        {
+          "id": "control-4",
+          "gateId": "48460f9bfb0c3cad636965bef85a1175afe404fabcf7fb2a1f0a2cc65cf26b93",
+          "outcome": "failed",
+          "exitCode": 1,
+          "durationMs": 8894,
+          "revision": 199,
+          "boundary": "B5"
+        },
+        {
+          "id": "observe-5",
+          "gateId": "ed5aba9192b01ad8d2ccfb197d7dde8d1b17196ec836d7aa18362f5a50b98be7",
+          "outcome": "passed",
+          "exitCode": 0,
+          "durationMs": 12498,
+          "revision": 201,
+          "boundary": "B4"
+        },
+        {
+          "id": "control-5",
+          "gateId": "5553dfac481d227a38b37ebc514f5f14f17cbae8b34c0921a21488377eb3ed15",
+          "outcome": "failed",
+          "exitCode": 1,
+          "durationMs": 13094,
+          "revision": 203,
+          "boundary": "B4"
+        },
+        {
+          "id": "observe-6",
+          "gateId": "268f1d10f3f2d67f09da722e830fbc25cc657ea2ddb9ec7e2674c0b0958e595a",
+          "outcome": "failed",
+          "exitCode": 3,
+          "durationMs": 12168,
+          "revision": 205,
+          "boundary": "B4"
+        }
+      ]
+    }
+  ]
+}

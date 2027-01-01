@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2",
+  "generatedBy": "kbd-runtime",
+  "projectionContractVersion": 2,
+  "sourceRevision": 219,
+  "derivedRevision": 219,
+  "frontier": {
+    "e1a2acfb-4538-4300-bd7c-4474637ef80e": 166,
+    "fa91ef8b-263d-4bc4-8d16-13f71ac4a62b": 53
+  },
+  "conflictCount": 0,
+  "phase": "mcp-memory-client-compatibility",
+  "phaseId": "mcp-memory-client-compatibility",
+  "parentPhase": null,
+  "last_updated": "2026-12-30T11:59:47.588222Z",
+  "last_updated_by": "kbd-runtime",
+  "changes_total": 1,
+  "changes_completed": 1,
+  "implementation_total": 1,
+  "implementation_completed": 1,
+  "completion": {
+    "primaryCounter": "implementation",
+    "implementation": {
+      "completed": 1,
+      "total": 1,
+      "status": "COMPLETE"
+    },
+    "evidence": {
+      "status": "NOT_TRACKED",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "status": "NOT_TRACKED",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "status": "NOT_TRACKED",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "completionScopes": {
+    "completion": "phase",
+    "runCompletion": "run"
+  },
+  "runCompletion": {
+    "scope": "run",
+    "runId": "project-20260826T061706Z",
+    "primaryCounter": "implementation",
+    "implementation": {
+      "completed": 23,
+      "total": 27,
+      "status": "IN_PROGRESS"
+    },
+    "evidence": {
+      "status": "PENDING",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "status": "PENDING",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "status": "PENDING",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "changes": [
+    {
+      "id": "mcp-memory-client-compatibility",
+      "title": "MCP memory client compatibility",
+      "status": "DONE",
+      "implementation_status": "COMPLETE",
+      "tasks_total": 4,
+      "tasks_done": 4,
+      "last_task_completed": "C4 Document the support matrix, limits, rollback and UAR handoff.",
+      "next_task_pending": null,
+      "blockers": []
+    }
+  ],
+  "children": {},
+  "migrationStatus": null
+}

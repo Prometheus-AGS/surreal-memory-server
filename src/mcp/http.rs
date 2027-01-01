@@ -2,7 +2,7 @@ use axum::{
     Json, Router,
     body::Body,
     extract::{Query, Request, State},
-    http::HeaderMap,
+    http::{HeaderMap, HeaderValue, header},
     response::{IntoResponse, Response, Sse, sse::Event},
     routing::{any, get, post},
 };
@@ -69,13 +69,22 @@ pub fn mcp_http_router(root: AppState, prefix: &str) -> Router {
         // Legacy SSE (backward compatibility), now owner-bound.
         .route("/sse", get(sse_handler))
         .route("/messages", post(messages_handler))
+        .layer(axum::middleware::map_response(
+            |mut response: Response| async move {
+                response.headers_mut().insert(
+                    header::CACHE_CONTROL,
+                    HeaderValue::from_static("private, no-store"),
+                );
+                response
+            },
+        ))
         .with_state(state);
 
     Router::new().nest(prefix, routes)
 }
 
 fn streamable_service(storage: Arc<dyn crate::storage::MemoryStorage>) -> StreamableService {
-    // rmcp 1.4.0's `SessionConfig::DEFAULT_KEEP_ALIVE` is 5 minutes. Idle MCP
+    // The SDK's default legacy session timeout is 5 minutes. Idle MCP
     // clients (the common case: a coding agent that calls a tool, thinks for a
     // while, then calls another tool) get culled mid-conversation and the next
     // request returns 404 with `mcp-session-id` set. That manifests upstream as
@@ -140,7 +149,9 @@ impl Transport<RoleServer> for MuxTransport {
     }
 
     async fn receive(&mut self) -> Option<RxJsonRpcMessage<RoleServer>> {
-        self.rx.recv().await
+        let message = self.rx.recv().await?;
+        // Never start queued work after the response channel has gone away.
+        (!self.tx.is_closed()).then_some(message)
     }
 
     async fn close(&mut self) -> Result<(), Self::Error> {
@@ -167,6 +178,7 @@ async fn sse_handler(
         },
     );
 
+    let reader = server_tx.clone();
     let transport = MuxTransport {
         tx: server_tx,
         rx: server_rx,
@@ -177,18 +189,30 @@ async fn sse_handler(
     let session_id_clone = session_id.clone();
     let sessions_clone = state.sessions.clone();
     tokio::spawn(async move {
-        let res = serve_server::<MemoryMcpServer, MuxTransport, _, TransportAdapterIdentity>(
+        let handshake = serve_server::<MemoryMcpServer, MuxTransport, _, TransportAdapterIdentity>(
             server, transport,
-        )
-        .await;
+        );
 
-        match res {
-            Ok(service) => {
-                let _ = service.waiting().await;
+        // A peer may fetch the endpoint before sending its first POST. Bound
+        // that handshake even when no messages ever arrive.
+        match tokio::time::timeout(SessionConfig::DEFAULT_KEEP_ALIVE, handshake).await {
+            Ok(Ok(service)) => {
+                // The map owns an inbound sender, so waiting for inbound EOF
+                // alone can never detect that the SSE reader has left.
+                let cancel = service.cancellation_token();
+                let waiting = service.waiting();
+                tokio::pin!(waiting);
+                tokio::select! {
+                    _ = &mut waiting => {}
+                    _ = reader.closed() => {
+                        sessions_clone.remove(&session_id_clone);
+                        cancel.cancel();
+                        let _ = waiting.await;
+                    }
+                }
             }
-            Err(e) => {
-                tracing::error!("Serve server error: {}", e);
-            }
+            Ok(Err(e)) => tracing::error!("Serve server error: {}", e),
+            Err(_) => tracing::debug!("Legacy MCP handshake expired"),
         }
 
         sessions_clone.remove(&session_id_clone);

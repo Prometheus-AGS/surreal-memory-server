@@ -6,8 +6,8 @@ sidebar_position: 2
 
 # REST API
 
-The server serves REST, A2A and MCP on one port (`API_PORT`, default `3001`). Bodies
-and responses are JSON, and errors are always `{"error": "<message>"}`.
+The server shares one port (`API_PORT`, default `3001`) between REST, MCP and
+the A2A placeholder routes. REST uses JSON. MCP uses JSON-RPC and can stream events.
 
 **Authentication.** In the default `AUTH_MODE=local` no credential is needed (the
 server only listens on loopback). In `AUTH_MODE=jwt` every route except `/health`
@@ -208,11 +208,14 @@ Base path `/api/v1/palace`: `GET /wake`, `GET /recall`, `POST /search`,
 
 ## A2A
 
+These routes do not implement A2A 1.0.1. Use MCP or REST for actual memory
+operations. The server has no AG-UI endpoint.
+
 | Method and path | Purpose |
 |---|---|
-| `GET /agent.json` | the agent card; advertises `bearer` authentication |
-| `POST /a2a/tasks/send` | create a task: `{"skill_id": "…", "input": {…}}` |
-| `GET /a2a/tasks/{id}` | task status |
+| `GET /agent.json` | Descriptive card labeled `schema_version: 0.3` |
+| `POST /a2a/tasks/send` | Returns 202 and echoes input without executing or persisting a task |
+| `GET /a2a/tasks/{id}` | Always returns `unknown` |
 
 ## MCP over HTTP
 
@@ -221,5 +224,5 @@ Base path `/api/v1/palace`: `GET /wake`, `GET /recall`, `POST /search`,
 | `/mcp/http` | streamable HTTP (current standard) |
 | `/mcp/sse` and `POST /mcp/messages?sessionId=…` | legacy SSE |
 
-Sessions are bound to the principal that opened them. See
+MCP 2026-07-28 uses per-request metadata. Legacy sessions are bound to the principal that opened them. See
 [MCP tools](./mcp-tools.md) for the tools and example calls.

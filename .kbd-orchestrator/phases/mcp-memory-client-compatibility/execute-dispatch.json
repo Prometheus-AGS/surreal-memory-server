@@ -1,0 +1,17 @@
+{
+  "identity": {
+    "projectId": "7831e934-53c6-4541-828b-504a430f7d9f",
+    "runId": "project-20260826T061706Z",
+    "phaseId": "mcp-memory-client-compatibility",
+    "planRevision": 3,
+    "contractDigest": "5f082cdaaef64f8cd3c4f5fa264bd82623b2b87d626ae9f36c8260be37fc1e82"
+  },
+  "stage": "execute",
+  "startedAt": "2026-12-26T10:04:32Z",
+  "backend": "openspec",
+  "driver": "kbd-apply",
+  "changes": [
+    "mcp-memory-client-compatibility"
+  ],
+  "progressSource": "progress.json"
+}

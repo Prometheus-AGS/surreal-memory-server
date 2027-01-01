@@ -174,24 +174,17 @@ async fn main() -> Result<()> {
     // Graceful shutdown channel — send `true` to stop all workers.
     let (shutdown_tx, shutdown_rx) = tokio::sync::watch::channel(false);
 
-    // Spawn the signal handler that broadcasts the shutdown signal.
-    //
-    // SIGTERM matters as much as SIGINT here: launchd, systemd, Docker and
-    // Kubernetes all stop a service with SIGTERM. Handling only Ctrl+C meant
-    // every managed stop killed the process with no log line at all, which is
-    // why a terminated server left no diagnostic behind.
-    let shutdown_tx2 = shutdown_tx.clone();
-    tokio::spawn(async move {
-        let reason = wait_for_shutdown_signal().await;
-        tracing::info!(signal = reason, "🛑 Received shutdown signal");
-        let _ = shutdown_tx2.send(true);
-    });
+    let mut tasks = tokio::task::JoinSet::new();
+    let drain_limit = std::time::Duration::from_millis(retry_config.operation_deadline_ms);
 
     // ── Background TTL worker ─────────────────────────────────────────────────
     let ttl_storage = Arc::clone(&storage);
     let ttl_rx = shutdown_rx.clone();
-    let ttl_handle =
-        tokio::spawn(async move { workers::ttl::run_ttl_worker(ttl_storage, ttl_rx).await });
+    tasks.spawn(async move {
+        workers::ttl::run_ttl_worker(ttl_storage, ttl_rx)
+            .await
+            .context("TTL worker failed")
+    });
 
     // ── Axum REST API + HTTP/SSE MCP ─────────────────────────────────────────
     let api_storage = Arc::clone(&storage);
@@ -203,7 +196,8 @@ async fn main() -> Result<()> {
         operation_query_timeout,
         shutdown_rx.clone(),
     );
-    let api_handle = tokio::spawn(async move {
+    let api_shutdown = shutdown_rx.clone();
+    tasks.spawn(async move {
         run_api_server(
             api_storage,
             api_host,
@@ -211,6 +205,7 @@ async fn main() -> Result<()> {
             health_embedding,
             operation_query_timeout,
             api_access,
+            api_shutdown,
         )
         .await
     });
@@ -221,57 +216,39 @@ async fn main() -> Result<()> {
         .to_lowercase()
         != "false";
 
-    let mcp_handle = tokio::spawn(async move {
-        if enable_stdio_mcp {
-            run_mcp_server(storage).await
-        } else {
-            // Keep the future pending forever so tokio::select! doesn't exit
-            std::future::pending().await
-        }
-    });
+    if enable_stdio_mcp {
+        tasks.spawn(run_mcp_server(storage, shutdown_rx));
+    }
 
-    // Whichever task ends first ends the process. Record whether it ended
-    // cleanly so the final line reports what actually happened.
-    let clean_exit = tokio::select! {
-        result = api_handle => {
-            match result {
-                Ok(Ok(())) => { tracing::info!("REST API server stopped"); true }
-                Ok(Err(e)) => { tracing::error!("REST API server error: {}", e); false }
-                Err(e) => { tracing::error!("REST API task panic: {}", e); false }
-            }
+    // SDK shutdown drains pending responses. Keep the runtime alive while
+    // the transports close, even when the TTL worker is the first to exit.
+    let mut first_error = None;
+    tokio::select! {
+        reason = wait_for_shutdown_signal() => {
+            tracing::info!(signal = reason, "Received shutdown signal");
         }
-        result = mcp_handle => {
-            if enable_stdio_mcp {
-                match result {
-                    Ok(Ok(())) => { tracing::info!("MCP server stopped"); true }
-                    Ok(Err(e)) => { tracing::error!("MCP server error: {}", e); false }
-                    Err(e) => { tracing::error!("MCP task panic: {}", e); false }
-                }
-            } else {
-                true
-            }
+        Some(result) = tasks.join_next() => {
+            first_error = result.unwrap_or_else(|err| Err(err.into())).err();
         }
-        result = ttl_handle => {
-            match result {
-                Ok(Ok(())) => { tracing::info!("TTL worker stopped"); true }
-                Ok(Err(e)) => { tracing::error!("TTL worker error: {}", e); false }
-                Err(e) => { tracing::error!("TTL worker panic: {}", e); false }
+    }
+    let _ = shutdown_tx.send(true);
+    let drain = async {
+        while let Some(result) = tasks.join_next().await {
+            if let Err(error) = result.unwrap_or_else(|err| Err(err.into())) {
+                first_error.get_or_insert(error);
             }
         }
     };
-
-    // Broadcast shutdown to any remaining tasks.
-    let _ = shutdown_tx.send(true);
-    if clean_exit {
-        tracing::info!("👋 Server shut down gracefully");
-        Ok(())
-    } else {
-        // Previously this logged "shut down gracefully" even after a task
-        // error or panic, and returned Ok — so a crash was indistinguishable
-        // from a clean stop in both the log and the exit code.
-        tracing::error!("💥 Server exiting after a task failure");
-        anyhow::bail!("server exited because a supervised task failed")
+    // An open event stream must not hold the process indefinitely.
+    if tokio::time::timeout(drain_limit, drain).await.is_err() {
+        tracing::warn!("Shutdown deadline reached with open connections or unfinished work");
+        tasks.abort_all();
     }
+    if let Some(error) = first_error {
+        tracing::error!(%error, "Server exiting after a task failure");
+        return Err(error);
+    }
+    Ok(())
 }
 
 /// Route panics through `tracing` before the default handler runs.
@@ -635,10 +612,18 @@ async fn init_storage(
     Ok(storage)
 }
 
-async fn run_mcp_server(storage: Arc<dyn MemoryStorage>) -> Result<()> {
+async fn run_mcp_server(
+    storage: Arc<dyn MemoryStorage>,
+    mut shutdown: tokio::sync::watch::Receiver<bool>,
+) -> Result<()> {
     tracing::info!("🎯 Starting MCP server on stdio transport...");
     let server = MemoryMcpServer::new(storage);
-    server.run().await.context("MCP server error")
+    server
+        .run_until(async move {
+            let _ = shutdown.changed().await;
+        })
+        .await
+        .context("MCP server error")
 }
 
 /// Eagerly loads the embedding model so the first user-facing write does not
@@ -703,6 +688,7 @@ async fn run_api_server(
     embedding_service: Arc<dyn EmbeddingService>,
     operation_query_timeout: std::time::Duration,
     access: auth::Access,
+    mut shutdown: tokio::sync::watch::Receiver<bool>,
 ) -> Result<()> {
     let addr = std::net::SocketAddr::new(host, port);
     tracing::info!("🌐 Starting REST API + HTTP MCP server on http://{}", addr);
@@ -717,6 +703,9 @@ async fn run_api_server(
         listener,
         router.into_make_service_with_connect_info::<std::net::SocketAddr>(),
     )
+    .with_graceful_shutdown(async move {
+        let _ = shutdown.changed().await;
+    })
     .await
     .context("REST API server error")
 }

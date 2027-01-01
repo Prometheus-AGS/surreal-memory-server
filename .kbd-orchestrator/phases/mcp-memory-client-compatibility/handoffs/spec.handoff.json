@@ -1,0 +1,11 @@
+{
+  "stage": "spec",
+  "completedAt": "2026-12-26T10:02:07Z",
+  "outputs": [
+    "calibration.json"
+  ],
+  "nextStage": "plan",
+  "summaryForNext": "Use the eight approved issue #66 scenarios and the existing memory enumeration rules.",
+  "skipped": false,
+  "skipReason": null
+}

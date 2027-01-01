@@ -1,0 +1,11 @@
+{
+  "stage": "analyze",
+  "completedAt": "2026-12-26T10:01:23Z",
+  "outputs": [
+    "analysis.md"
+  ],
+  "nextStage": "spec",
+  "summaryForNext": "Use the released SDK for dual protocol support. Keep application changes at the MCP boundary.",
+  "skipped": false,
+  "skipReason": null
+}
